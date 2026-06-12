@@ -1,0 +1,353 @@
+.planner {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.planner__hero,
+.planner__section {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 2rem;
+  background: var(--color-panel);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px var(--color-shadow);
+}
+
+.planner__hero {
+  padding: 2rem;
+}
+
+.planner__hero::after,
+.planner__section::after {
+  content: "";
+  position: absolute;
+  inset: auto -4rem -4rem auto;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(217, 93, 57, 0.22) 0%, rgba(217, 93, 57, 0) 70%);
+  pointer-events: none;
+}
+
+.planner__eyebrow,
+.planner__section-kicker,
+.planner__step-index,
+.planner__status-label {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.planner__eyebrow {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.planner__title {
+  max-width: 12ch;
+  font-size: clamp(3rem, 8vw, 5.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+}
+
+.planner__lede {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.planner__status-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.planner__status-card,
+.planner__step,
+.planner__metric-card,
+.planner__checklist-item,
+.planner__manager-card,
+.planner__round-card {
+  border: 1px solid var(--color-line);
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.planner__status-card {
+  padding: 1rem;
+}
+
+.planner__status-label {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+.planner__status-value {
+  margin-top: 0.55rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.planner__section {
+  padding: 1.75rem;
+}
+
+.planner__section-heading {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.planner__section-kicker {
+  color: var(--color-accent);
+  font-size: 0.72rem;
+}
+
+.planner__section-title {
+  max-width: 24rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.planner__steps {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.planner__step {
+  padding: 1.2rem;
+}
+
+.planner__step-index {
+  display: inline-flex;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+}
+
+.planner__step-title {
+  margin-top: 0.85rem;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+.planner__step-copy {
+  margin-top: 0.65rem;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.planner__checklist {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.planner__metrics {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.planner__metric-card {
+  padding: 1rem;
+}
+
+.planner__metric-label,
+.planner__manager-label,
+.planner__manager-slot,
+.planner__round-meta {
+  color: var(--color-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.planner__metric-value {
+  margin-top: 0.55rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.planner__checklist-item {
+  padding: 1rem 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.planner__manager-grid,
+.planner__round-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.planner__manager-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.planner__round-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.planner__manager-card,
+.planner__round-card {
+  padding: 1.2rem;
+}
+
+.planner__manager-header,
+.planner__round-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.planner__manager-meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.planner__manager-name,
+.planner__round-title {
+  margin-top: 0.35rem;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.planner__manager-meta {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.planner__manager-block {
+  margin-top: 1rem;
+}
+
+.planner__player-list,
+.planner__pick-list,
+.planner__round-list {
+  margin-top: 0.65rem;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.planner__player-list-item,
+.planner__pick-list-item,
+.planner__round-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.planner__pick-list-item,
+.planner__round-list-item {
+  align-items: flex-start;
+}
+
+.planner__player-name,
+.planner__round-player {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.planner__pick-copy {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.planner__pick-note,
+.planner__round-drafter {
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.planner__player-tag,
+.planner__pick-round,
+.planner__round-manager {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+}
+
+.planner__trade-tag {
+  flex-shrink: 0;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(217, 93, 57, 0.12);
+  color: var(--color-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  line-height: 1;
+}
+
+.planner__round-list-item {
+  flex-direction: column;
+}
+
+@media (max-width: 860px) {
+  .planner__status-grid,
+  .planner__steps,
+  .planner__metrics,
+  .planner__manager-grid,
+  .planner__round-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planner__title {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .planner {
+    width: min(100% - 1rem, 1120px);
+    padding: 0.5rem 0 2rem;
+  }
+
+  .planner__hero,
+  .planner__section {
+    border-radius: 1.5rem;
+  }
+
+  .planner__hero {
+    padding: 1.4rem;
+  }
+
+  .planner__section {
+    padding: 1.25rem;
+  }
+
+  .planner__lede,
+  .planner__step-copy,
+  .planner__checklist-item {
+    font-size: 0.98rem;
+  }
+}

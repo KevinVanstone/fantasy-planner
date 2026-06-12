@@ -1,0 +1,163 @@
+{
+  "league": {
+    "name": "School's In Session",
+    "season": 2025,
+    "sport": "NFL",
+    "keeperCount": 7
+  },
+  "scoring": {
+    "offense": {
+      "fumblesLost": {
+        "label": "Fumbles Lost",
+        "abbreviation": "FL",
+        "points": -2
+      },
+      "fumbleRecoveryTouchdowns": {
+        "label": "Fumbles Recovered for Touchdowns - Offense",
+        "abbreviation": "FRTD",
+        "points": 6
+      },
+      "passingInterceptions": {
+        "label": "Interceptions Thrown",
+        "abbreviation": "Int",
+        "points": -1
+      },
+      "passingTouchdowns": {
+        "label": "Passing Touchdowns",
+        "abbreviation": "TD",
+        "points": 4
+      },
+      "passingYards": {
+        "label": "Passing Yards",
+        "abbreviation": "YDS",
+        "points": 0.04
+      },
+      "receivingTouchdowns": {
+        "label": "Receiving Touchdowns",
+        "abbreviation": "TD",
+        "points": 6
+      },
+      "receivingYards": {
+        "label": "Receiving Yards",
+        "abbreviation": "YDS",
+        "points": 0.125
+      },
+      "receptions": {
+        "label": "Receptions",
+        "abbreviation": "REC",
+        "points": 0.5
+      },
+      "rushingTouchdowns": {
+        "label": "Rushing Touchdowns",
+        "abbreviation": "TD",
+        "points": 6
+      },
+      "rushingYards": {
+        "label": "Rushing Yards",
+        "abbreviation": "YDS",
+        "points": 0.125
+      },
+      "twoPointRushesAndReceptions": {
+        "label": "Two Point Conversion Rushes & Receptions",
+        "abbreviation": "2RR",
+        "points": 2
+      },
+      "returnTouchdowns": {
+        "label": "Kickoff/Punt Return Touchdowns",
+        "abbreviation": "RtT",
+        "points": 6
+      }
+    },
+    "defenseSpecialTeams": {
+      "blockedKicks": {
+        "label": "Blocked Kicks",
+        "abbreviation": "BK",
+        "points": 2
+      },
+      "blockedPunts": {
+        "label": "Blocked Punts",
+        "abbreviation": "BP",
+        "points": 2
+      },
+      "twoPointReturns": {
+        "label": "Extra/2Pt Point Attempts Returned for 2Pt",
+        "abbreviation": "XPB2P",
+        "points": 2
+      },
+      "sacks": {
+        "label": "Sacks",
+        "abbreviation": "Sk",
+        "points": 1
+      },
+      "safeties": {
+        "label": "Safeties by the Defense",
+        "abbreviation": "Sft",
+        "points": 2
+      },
+      "takeaways": {
+        "label": "Takeaways",
+        "abbreviation": "TA",
+        "points": 2
+      },
+      "touchdowns": {
+        "label": "Touchdowns - Defense/Special Teams",
+        "abbreviation": "TDDST",
+        "points": 6
+      },
+      "pointsAllowed": {
+        "label": "Points Allowed by the Defense",
+        "abbreviation": "PA-Def",
+        "calculation": "perScoringPeriod",
+        "ranges": [
+          {
+            "minimum": 0,
+            "maximum": 0,
+            "points": 10
+          },
+          {
+            "minimum": 1,
+            "maximum": 6,
+            "points": 7
+          },
+          {
+            "minimum": 7,
+            "maximum": 13,
+            "points": 4
+          },
+          {
+            "minimum": 14,
+            "maximum": 20,
+            "points": 1
+          },
+          {
+            "minimum": 21,
+            "maximum": 27,
+            "points": 0
+          },
+          {
+            "minimum": 28,
+            "maximum": 34,
+            "points": -1
+          },
+          {
+            "minimum": 35,
+            "maximum": 999,
+            "points": -4
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "offense": {
+      "name": "nflverse Player Summary Stats",
+      "seasonType": "REG",
+      "file": "public/data/stats_player_reg_2025.csv"
+    },
+    "defenseSpecialTeams": {
+      "name": "Sleeper Public Stats API",
+      "seasonType": "regular",
+      "file": "public/data/sleeper_stats_2025.json"
+    }
+  }
+}
