@@ -12,6 +12,10 @@ export const metadata = {
 
 export default async function RootLayout({ children }) {
   const seasons = await getAvailableLeagueSeasons();
+  // Ensure 2026 is available in the season picker
+  if (!seasons.includes(2026)) {
+    seasons.push(2026);
+  }
 
   return (
     <html lang="en">
