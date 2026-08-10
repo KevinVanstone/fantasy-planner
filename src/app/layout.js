@@ -1,5 +1,6 @@
 import "./globals.scss";
 import SiteHeader from "@/components/SiteHeader/SiteHeader";
+import { getAvailableLeagueSeasons } from "@/lib/leagueData";
 
 export const metadata = {
   title: {
@@ -9,11 +10,13 @@ export const metadata = {
   description: "Open-data fantasy football draft analysis."
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const seasons = await getAvailableLeagueSeasons();
+
   return (
     <html lang="en">
       <body>
-        <SiteHeader />
+        <SiteHeader seasons={seasons} />
         {children}
       </body>
     </html>

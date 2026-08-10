@@ -17,6 +17,111 @@ const DEFENSE_STATS_PATH = path.join(
   leagueSettings.dataSources.defenseSpecialTeams.file,
 );
 
+function resolveSeasonDataPath(filePath, season) {
+  if (!season) {
+    return path.join(process.cwd(), filePath);
+  }
+
+  const candidate = path.join(
+    process.cwd(),
+    filePath.replace(/\b2025\b/, String(season)),
+  );
+
+  return fs.existsSync(candidate)
+    ? candidate
+    : path.join(process.cwd(), filePath);
+}
+
+const SLEEPER_STATS_URL = (season) =>
+  `https://api.sleeper.app/v1/stats/nfl/${leagueSettings.dataSources.defenseSpecialTeams.seasonType}/${season}`;
+const SLEEPER_PLAYERS_URL = (season) =>
+  `https://api.sleeper.app/v1/players/nfl?season=${season}`;
+
+const sleeperStatsCache = new Map();
+const sleeperPlayersCache = new Map();
+
+async function fetchSleeperJson(url) {
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`Sleeper request failed: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    return null;
+  }
+}
+
+async function fetchSleeperPlayers(season = null) {
+  const cacheKey = season ? String(season) : "default";
+
+  if (sleeperPlayersCache.has(cacheKey)) {
+    return sleeperPlayersCache.get(cacheKey);
+  }
+
+  const url = SLEEPER_PLAYERS_URL(season || leagueSettings.league.season);
+  const data = await fetchSleeperJson(url);
+
+  if (data) {
+    sleeperPlayersCache.set(cacheKey, data);
+    return data;
+  }
+
+  return null;
+}
+
+async function fetchSleeperStats(season = null) {
+  const cacheKey = season ? String(season) : "default";
+
+  if (sleeperStatsCache.has(cacheKey)) {
+    return sleeperStatsCache.get(cacheKey);
+  }
+
+  const url = SLEEPER_STATS_URL(season || leagueSettings.league.season);
+  const data = await fetchSleeperJson(url);
+
+  if (data) {
+    sleeperStatsCache.set(cacheKey, data);
+    return data;
+  }
+
+  return null;
+}
+
+function mapSleeperPlayerStats(playerId, metadata, rawStats) {
+  const playerName =
+    metadata?.full_name ||
+    [metadata?.first_name, metadata?.last_name].filter(Boolean).join(" ") ||
+    metadata?.search_full_name ||
+    playerId;
+
+  return {
+    player_id: playerId,
+    player_name: playerName,
+    player_display_name: playerName,
+    position: metadata?.position || rawStats.position || null,
+    recent_team: metadata?.team || rawStats.team || null,
+    sack_fumbles_lost: Number(rawStats.fum_lost || 0),
+    rushing_fumbles_lost: 0,
+    receiving_fumbles_lost: 0,
+    fumble_recovery_tds: Number(rawStats.fum_rec_td || 0),
+    passing_interceptions: Number(rawStats.pass_int || 0),
+    passing_tds: Number(rawStats.pass_td || 0),
+    passing_yards: Number(rawStats.pass_yd || 0),
+    receiving_tds: Number(rawStats.rec_td || 0),
+    receiving_yards: Number(rawStats.rec_yd || 0),
+    receptions: Number(rawStats.rec || 0),
+    rushing_tds: Number(rawStats.rush_td || 0),
+    rushing_yards: Number(rawStats.rush_yd || 0),
+    rushing_2pt_conversions: Number(rawStats.rush_2pt || 0),
+    receiving_2pt_conversions: Number(rawStats.rec_2pt || 0),
+    special_teams_tds:
+      Number(rawStats.kr_td || 0) + Number(rawStats.pr_td || 0) + Number(rawStats.misc_td || 0),
+  };
+}
+
 const PLAYER_ALIASES = {
   "keeper:Will:B. Aiyuk": "Brandon Aiyuk",
   "keeper:Tim:B. Robinson": "Bijan Robinson",
@@ -42,7 +147,11 @@ const GLOBAL_PLAYER_ALIASES = {
   "R. Wilson": "Russell Wilson",
   "T. Etienne Jr": "Travis Etienne",
   "T.J. Hockenson": "T.J. Hockenson",
-  "Z.Charbonet": "Zach Charbonnet"
+  "Z.Charbonet": "Zach Charbonnet",
+  "T. Hill": "Tyreek Hill",
+  "K. Williams": "Kyren Williams",
+  "J. Mixon": "Joe Mixon",
+  "T. Tagovailoa": "Tua Tagovailoa"
 };
 
 const ZERO_POINT_PLAYERS = new Map([
@@ -109,7 +218,7 @@ const PERFORMANCE_BANDS = [
   { maximum: 1, name: "best" }
 ];
 
-let resultsCache;
+const resultsCache = new Map();
 
 function normalizeName(value) {
   return String(value || "")
@@ -118,26 +227,129 @@ function normalizeName(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 
-function readPlayerStats() {
-  return parse(fs.readFileSync(PLAYER_STATS_PATH, "utf8"), {
-    columns: true,
-    skip_empty_lines: true
-  });
+function getLastName(value) {
+  const trimmed = String(value || "").trim();
+
+  if (!trimmed) {
+    return value;
+  }
+
+  const parts = trimmed.split(/\s+/);
+
+  if (parts.length === 1) {
+    const dottedParts = trimmed.split(".");
+    if (dottedParts.length > 1) {
+      return dottedParts.slice(-1)[0];
+    }
+
+    return trimmed;
+  }
+
+  return parts.slice(-1)[0];
 }
 
-function readDefenseStats() {
-  return JSON.parse(fs.readFileSync(DEFENSE_STATS_PATH, "utf8"));
+function getInitialLastName(value) {
+  const normalized = String(value || "").trim();
+  if (!normalized) {
+    return normalized;
+  }
+
+  const parts = normalized.split(/\s+/);
+  if (parts.length === 1) {
+    const dottedParts = normalized.split(".");
+    if (dottedParts.length > 1) {
+      const initial = dottedParts[0].replace(/\.+$/, "");
+      const lastName = dottedParts.slice(1).join("");
+      return `${initial} ${lastName}`;
+    }
+
+    return normalized;
+  }
+
+  const firstPart = parts[0].replace(/\.+$/, "");
+  const initial = /^[A-Za-z]{1,2}$/.test(firstPart)
+    ? firstPart
+    : firstPart[0];
+
+  const lastName = normalized.includes(".")
+    ? parts.map((part) => part.replace(/\.+$/, "")).slice(-1)[0]
+    : parts.slice(-1)[0];
+
+  return `${initial} ${lastName}`;
+}
+
+async function readPlayerStats(season = null) {
+  const pathToUse = resolveSeasonDataPath(
+    leagueSettings.dataSources.offense.file,
+    season,
+  );
+
+  if (fs.existsSync(pathToUse)) {
+    return parse(fs.readFileSync(pathToUse, "utf8"), {
+      columns: true,
+      skip_empty_lines: true,
+    });
+  }
+
+  const sleeperStats = await fetchSleeperStats(season);
+  const playerMetadata = await fetchSleeperPlayers(season);
+
+  if (sleeperStats && playerMetadata) {
+    return Object.entries(sleeperStats).map(([playerId, stats]) =>
+      mapSleeperPlayerStats(playerId, playerMetadata[playerId], stats),
+    );
+  }
+
+  throw new Error(
+    `No available offense stats for season ${season || leagueSettings.league.season}`,
+  );
+}
+
+async function readDefenseStats(season = null) {
+  const pathToUse = resolveSeasonDataPath(
+    leagueSettings.dataSources.defenseSpecialTeams.file,
+    season,
+  );
+
+  if (fs.existsSync(pathToUse)) {
+    return JSON.parse(fs.readFileSync(pathToUse, "utf8"));
+  }
+
+  const sleeperStats = await fetchSleeperStats(season);
+  const playerMetadata = await fetchSleeperPlayers(season);
+
+  if (sleeperStats && playerMetadata) {
+    return Object.entries(playerMetadata).reduce((result, [playerId, metadata]) => {
+      const position = metadata?.position;
+      const team = metadata?.team;
+      const stats = sleeperStats[playerId];
+
+      if ((position === "DEF" || position === "DST") && team && stats) {
+        result[team] = stats;
+      }
+
+      return result;
+    }, {});
+  }
+
+  throw new Error(
+    `No available defense stats for season ${season || leagueSettings.league.season}`,
+  );
 }
 
 function buildPlayerIndexes(playerStats) {
   const byShortName = new Map();
   const byDisplayName = new Map();
+  const byLastName = new Map();
+  const byInitialName = new Map();
 
   playerStats
     .filter((player) => ["QB", "RB", "WR", "TE", "K"].includes(player.position))
     .forEach((player) => {
       const shortKey = normalizeName(player.player_name);
       const displayKey = normalizeName(player.player_display_name);
+      const lastName = normalizeName(getLastName(player.player_name));
+      const initialKey = normalizeName(getInitialLastName(player.player_name));
 
       if (!byShortName.has(shortKey)) {
         byShortName.set(shortKey, []);
@@ -145,12 +357,47 @@ function buildPlayerIndexes(playerStats) {
 
       byShortName.get(shortKey).push(player);
       byDisplayName.set(displayKey, player);
+
+      if (lastName) {
+        if (!byLastName.has(lastName)) {
+          byLastName.set(lastName, []);
+        }
+        byLastName.get(lastName).push(player);
+      }
+
+      if (initialKey) {
+        if (!byInitialName.has(initialKey)) {
+          byInitialName.set(initialKey, []);
+        }
+        byInitialName.get(initialKey).push(player);
+      }
     });
 
   return {
     byShortName,
-    byDisplayName
+    byDisplayName,
+    byLastName,
+    byInitialName,
   };
+}
+
+function selectHighestFantasyMatch(candidates) {
+  if (!candidates || candidates.length === 0) {
+    return null;
+  }
+
+  return candidates.reduce((best, candidate) => {
+    const candidatePoints = calculateOffensePoints(
+      candidate,
+      leagueSettings.scoring.offense,
+    );
+
+    if (!best || candidatePoints > best.points) {
+      return { candidate, points: candidatePoints };
+    }
+
+    return best;
+  }, null)?.candidate;
 }
 
 function getAliasKey(type, managerName, playerName) {
@@ -183,9 +430,40 @@ function matchOffensePlayer({
   const aliasMatch = alias
     ? indexes.byDisplayName.get(normalizeName(alias))
     : null;
-  const shortMatches =
-    indexes.byShortName.get(normalizeName(playerName)) || [];
-  const match = aliasMatch || (shortMatches.length === 1 ? shortMatches[0] : null);
+  const normalizedPlayerName = normalizeName(playerName);
+  const normalizedInitialName = normalizeName(getInitialLastName(playerName));
+  const shortMatches = indexes.byShortName.get(normalizedPlayerName) || [];
+  const initialMatches = indexes.byInitialName.get(normalizedInitialName) || [];
+  let match = aliasMatch || (shortMatches.length === 1 ? shortMatches[0] : null);
+
+  if (!match && initialMatches.length === 1) {
+    match = initialMatches[0];
+  }
+
+  if (!match && playerName.includes(".")) {
+    const lastName = normalizeName(getLastName(playerName));
+    const prefixName = normalizeName(getInitialLastName(playerName));
+    const candidates = indexes.byLastName.get(lastName) || [];
+
+    const filtered = candidates.filter((candidate) => {
+      const candidateName = normalizeName(candidate.player_name);
+      return candidateName.includes(prefixName);
+    });
+
+    if (filtered.length === 1) {
+      match = filtered[0];
+    } else if (filtered.length > 1) {
+      match = selectHighestFantasyMatch(filtered);
+    }
+  }
+
+  if (!match && shortMatches.length > 1) {
+    match = selectHighestFantasyMatch(shortMatches);
+  }
+
+  if (!match && initialMatches.length > 1) {
+    match = selectHighestFantasyMatch(initialMatches);
+  }
 
   if (!match) {
     return {
@@ -291,10 +569,10 @@ function addPerformanceBands(scoredPicks, scoredKeepers) {
   }, new Map());
 }
 
-async function buildResultsData() {
-  const leagueData = await getLeagueData();
-  const playerStats = readPlayerStats();
-  const defenseStats = readDefenseStats();
+async function buildResultsData(season = null) {
+  const leagueData = await getLeagueData(season);
+  const playerStats = await readPlayerStats(season);
+  const defenseStats = await readDefenseStats(season);
   const indexes = buildPlayerIndexes(playerStats);
 
   const scoredPicks = leagueData.picks.map((pick) => ({
@@ -393,7 +671,10 @@ async function buildResultsData() {
 
   return {
     ...leagueData,
-    league: leagueSettings.league,
+    league: {
+      ...leagueSettings.league,
+      season: leagueData.season || leagueSettings.league.season,
+    },
     scoring: leagueSettings.scoring,
     managers,
     rounds,
@@ -406,10 +687,12 @@ async function buildResultsData() {
   };
 }
 
-export async function getResultsData() {
-  if (!resultsCache) {
-    resultsCache = buildResultsData();
+export async function getResultsData(season = null) {
+  const cacheKey = season ? String(season) : "default";
+
+  if (!resultsCache.has(cacheKey)) {
+    resultsCache.set(cacheKey, buildResultsData(season));
   }
 
-  return resultsCache;
+  return resultsCache.get(cacheKey);
 }

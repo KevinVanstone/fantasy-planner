@@ -4,7 +4,8 @@ import ExcelJS from "exceljs";
 
 const PLAYER_CSV_PATH = path.join(process.cwd(), "public", "players.csv");
 const PLAYER_XLSX_PATH = path.join(process.cwd(), "public", "players.xlsx");
-const TARGET_SHEET_NAME = "2025 Keepers";
+
+const SEASON_SHEET_REGEX = /^(?:Copy of\s*)?(\d{4})\s+Keeper(?:s)?$/i;
 
 function parseCsvRows(content) {
   return content
@@ -59,7 +60,12 @@ function normalizeCellValue(value) {
 }
 
 function normalizeRoundValue(value) {
-  const text = normalizeCellValue(value);
+  let text = normalizeCellValue(value);
+
+  if (/^round\s+/i.test(text)) {
+    text = text.replace(/^round\s+/i, "");
+  }
+
   return /^\d+(\.0+)?$/.test(text) ? Number(text) : null;
 }
 
@@ -122,6 +128,7 @@ function resolveManagerByColor(color, colorToManager) {
 
 function buildLeagueData({
   fileName,
+  season,
   managerColumns,
   keepersByManager,
   rounds,
@@ -171,6 +178,7 @@ function buildLeagueData({
 
   return {
     sourceFileName: fileName,
+    season,
     managerCount: managers.length,
     keepersPerManager: Math.max(...managers.map((manager) => manager.keepers.length)),
     totalKeepers: managers.reduce(
@@ -264,11 +272,52 @@ function getLeagueDataFromCsv() {
   });
 }
 
-async function getLeagueDataFromWorkbook() {
+function availableSeasonsFromWorkbook(workbook) {
+  return Array.from(
+    new Set(
+      workbook.worksheets
+        .map((worksheet) => {
+          const match = worksheet.name.match(SEASON_SHEET_REGEX);
+          return match ? Number(match[1]) : null;
+        })
+        .filter(Boolean),
+    ),
+  ).sort((left, right) => left - right);
+}
+
+function sheetNameForSeason(workbook, season) {
+  const normalizedSeason = Number(season);
+
+  const direct = workbook.getWorksheet(`${normalizedSeason} Keepers`);
+  if (direct) {
+    return direct.name;
+  }
+
+  return workbook.worksheets
+    .find((worksheet) => {
+      const match = worksheet.name.match(SEASON_SHEET_REGEX);
+      return match && Number(match[1]) === normalizedSeason;
+    })
+    ?.name;
+}
+
+export async function getAvailableLeagueSeasons() {
+  if (!fs.existsSync(PLAYER_XLSX_PATH)) {
+    return [];
+  }
+
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(PLAYER_XLSX_PATH);
 
-  const worksheet = workbook.getWorksheet(TARGET_SHEET_NAME) || workbook.worksheets[0];
+  return availableSeasonsFromWorkbook(workbook);
+}
+
+async function getLeagueDataFromWorkbook(season = null) {
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(PLAYER_XLSX_PATH);
+
+  const sheetName = sheetNameForSeason(workbook, season) || workbook.worksheets[0].name;
+  const worksheet = workbook.getWorksheet(sheetName);
   const headerRow = worksheet.getRow(1);
   const managerColumns = [];
 
@@ -396,15 +445,16 @@ async function getLeagueDataFromWorkbook() {
 
   return buildLeagueData({
     fileName: path.basename(PLAYER_XLSX_PATH),
+    season: sheetName ? Number(sheetName.match(SEASON_SHEET_REGEX)?.[1]) : null,
     managerColumns,
     keepersByManager,
     rounds,
   });
 }
 
-export async function getLeagueData() {
+export async function getLeagueData(season = null) {
   if (fs.existsSync(PLAYER_XLSX_PATH)) {
-    return getLeagueDataFromWorkbook();
+    return getLeagueDataFromWorkbook(season);
   }
 
   return getLeagueDataFromCsv();

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import leagueSettings from "@/data/league.json";
 import styles from "./SiteHeader.module.scss";
 
@@ -20,8 +20,13 @@ const MENU_ITEMS = [
   }
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ seasons = [] }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const seasonOverride = searchParams?.get("season");
+
+  const allSeasons = seasons.map(String);
+  const currentSeason = seasonOverride || allSeasons[allSeasons.length - 1] || "";
 
   return (
     <header className={styles.header}>
@@ -33,7 +38,7 @@ export default function SiteHeader() {
               {leagueSettings.league.name}
             </span>
             <span className={styles["header__season"]}>
-              {leagueSettings.league.season} season
+              {seasonOverride || leagueSettings.league.season} season
             </span>
           </span>
         </Link>
@@ -45,12 +50,16 @@ export default function SiteHeader() {
                 ? pathname === item.href
                 : pathname.startsWith(item.href);
 
+            const href = seasonOverride
+              ? `${item.href}?season=${encodeURIComponent(seasonOverride)}`
+              : item.href;
+
             return (
               <Link
                 className={`${styles["header__nav-link"]} ${
                   isActive ? styles["header__nav-link--active"] : ""
                 }`}
-                href={item.href}
+                href={href}
                 key={item.href}
               >
                 {item.label}
@@ -58,6 +67,31 @@ export default function SiteHeader() {
             );
           })}
         </nav>
+
+        <div className={styles["header__season-picker"]}>
+          <label className={styles["header__season-picker-label"]} htmlFor="season-selector">
+            Season
+          </label>
+          <form action={pathname} method="get">
+            <select
+              id="season-selector"
+              name="season"
+              className={styles["header__season-picker-select"]}
+              defaultValue={currentSeason}
+              onChange={(event) => event.currentTarget.form?.requestSubmit()}
+            >
+              {allSeasons.length === 0 ? (
+                <option value="">Loading…</option>
+              ) : (
+                allSeasons.map((season) => (
+                  <option key={season} value={season}>
+                    {season}
+                  </option>
+                ))
+              )}
+            </select>
+          </form>
+        </div>
       </div>
     </header>
   );

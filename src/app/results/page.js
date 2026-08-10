@@ -1,6 +1,8 @@
 import { getResultsData } from "@/lib/playerResults";
 import styles from "./results.module.scss";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Draft Results"
 };
@@ -55,8 +57,12 @@ function PlayerResult({ player, compact = false }) {
   );
 }
 
-export default async function ResultsPage() {
-  const results = await getResultsData();
+export default async function ResultsPage({ searchParams }) {
+  const resolvedSearchParams = await searchParams;
+  const selectedSeason = resolvedSearchParams?.season
+    ? Number(resolvedSearchParams.season)
+    : null;
+  const results = await getResultsData(selectedSeason);
   const managersByPoints = [...results.managers].sort(
     (left, right) =>
       (right.draftedPoints + right.keeperPoints) -

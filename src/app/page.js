@@ -1,21 +1,23 @@
-import { getLeagueData } from "@/lib/leagueData";
+import { getAvailableLeagueSeasons, getLeagueData } from "@/lib/leagueData";
 import styles from "./page.module.scss";
 
-export default async function Home() {
-  const leagueData = await getLeagueData();
+export const dynamic = "force-dynamic";
+
+export default async function Home({ searchParams }) {
+  const resolvedSearchParams = await searchParams;
+  const seasons = await getAvailableLeagueSeasons();
+  const selectedSeason = resolvedSearchParams?.season
+    ? Number(resolvedSearchParams.season)
+    : null;
+  const season = seasons.includes(selectedSeason)
+    ? selectedSeason
+    : seasons[seasons.length - 1];
+  const leagueData = await getLeagueData(season);
 
   return (
     <main className={styles.planner}>
       <section className={styles["planner__hero"]}>
         <p className={styles["planner__eyebrow"]}>Fantasy Planner</p>
-        <h1 className={styles["planner__title"]}>
-          The draft board now tracks pick ownership from cell colors.
-        </h1>
-        <p className={styles["planner__lede"]}>
-          The workbook import reads the keeper colors from the top rows and uses
-          those same fills to determine which draft slot each selected player
-          came from, even when picks were traded across columns.
-        </p>
 
         <div className={styles["planner__status-grid"]}>
           <article className={styles["planner__status-card"]}>
@@ -36,48 +38,10 @@ export default async function Home() {
               {leagueData.tradedPickCount} traded picks found
             </p>
           </article>
-        </div>
-      </section>
-
-      <section className={styles["planner__section"]}>
-        <div className={styles["planner__section-heading"]}>
-          <p className={styles["planner__section-kicker"]}>Imported shape</p>
-          <h2 className={styles["planner__section-title"]}>
-            The sheet format is now understood.
-          </h2>
-        </div>
-
-        <div className={styles["planner__steps"]}>
-          <article className={styles["planner__step"]}>
-            <span className={styles["planner__step-index"]}>01</span>
-            <h3 className={styles["planner__step-title"]}>Manager columns</h3>
-            <p className={styles["planner__step-copy"]}>
-              Each general manager name is read from the header row and tied to
-              a dedicated player column.
-            </p>
-          </article>
-          <article className={styles["planner__step"]}>
-            <span className={styles["planner__step-index"]}>02</span>
-            <h3 className={styles["planner__step-title"]}>Keeper rows</h3>
-            <p className={styles["planner__step-copy"]}>
-              The first seven populated rows under each manager are treated as
-              keepers with their adjacent keeper-cost values.
-            </p>
-          </article>
-          <article className={styles["planner__step"]}>
-            <span className={styles["planner__step-index"]}>03</span>
-            <h3 className={styles["planner__step-title"]}>Draft rounds</h3>
-            <p className={styles["planner__step-copy"]}>
-              Numeric rows after the keeper block are parsed as draft rounds and
-              converted into one pick record per selected player.
-            </p>
-          </article>
-          <article className={styles["planner__step"]}>
-            <span className={styles["planner__step-index"]}>04</span>
-            <h3 className={styles["planner__step-title"]}>Color ownership</h3>
-            <p className={styles["planner__step-copy"]}>
-              Each drafted player keeps both the drafting column manager and the
-              original pick owner resolved from the keeper color.
+          <article className={styles["planner__status-card"]}>
+            <p className={styles["planner__status-label"]}>Season</p>
+            <p className={styles["planner__status-value"]}>
+              {leagueData.season || "Unknown"}
             </p>
           </article>
         </div>
