@@ -1,235 +1,295 @@
-import { getResultsData } from '@/lib/playerResults';
-// Page is fixed to the 2026 draft and uses 2025 data provided by the user
+import DraftableTable from '@/app/draft-prep/DraftableTable';
+import {
+  DEFAULT_DRAFT_PREP_LEAGUE,
+  DRAFT_PREP_LEAGUES,
+} from '@/app/draft-prep/leagues';
+import playerRankings from '@/data/2026-player-rankings.json';
 import styles from '@/app/results/results.module.scss';
 import fs from 'fs/promises';
 import path from 'path';
+import Link from 'next/link';
 
 export const metadata = {
-  title: 'Draft Preparation — 2026 draft (uses 2025 data)'
+  title: 'Draft Preparation'
 };
 
-export default async function DraftPrepPage() {
-  // This page is intentionally decoupled from the app-wide season picker.
-  // It always shows the 2026 draft prep based on 2025 scoring data.
-  const draftSeason = 2026;
-  const priorSeason = 2025;
+function parseCSV(input) {
+  const lines = input.split(/\r?\n/).filter(Boolean);
+  if (lines.length === 0) return [];
 
-  // Load prior-season computed results (uses local CSVs when available)
-  const priorResults = await getResultsData(priorSeason).catch(() => null);
+  const splitRow = (row) => row
+    .split(/,(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)/)
+    .map((cell) => cell.replace(/^\"|\"$/g, '').trim());
+  const header = splitRow(lines[0]);
 
-  // Build a list of players and their prior-season fantasy points
-  // Prefer user-uploaded CSV scoring data if present
-  const csvPath = path.join(process.cwd(), 'src', 'data', '2025-player-data.csv');
+  return lines.slice(1).map((line) => {
+    const cols = splitRow(line);
+    return Object.fromEntries(header.map((heading, index) => [heading, cols[index] ?? '']));
+  });
+}
+
+function normalizePlayerName(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function parseKeepers(rows) {
+  if (rows.length === 0) return [];
+
+  const managers = Object.keys(rows[0]).filter(Boolean);
+  return managers.flatMap((manager) => {
+    return rows.slice(0, 7).flatMap((row) => {
+      const abbreviatedName = row[manager]?.trim();
+      return abbreviatedName ? [{ manager, abbreviatedName }] : [];
+    });
+  });
+}
+
+function resolveKeeper(keeper, players, rosterStatusByManager = {}) {
+  const exact = players.find(
+    (player) => normalizePlayerName(player.name) === normalizePlayerName(keeper.abbreviatedName),
+  );
+  if (exact) return exact;
+
+  const suffixes = new Set(['jr', 'sr', 'ii', 'iii', 'iv']);
+  const getNameParts = (name) => {
+    const abbreviated = name.trim().match(/^([a-z]+)\.\s*(.+)$/i);
+    const tokens = (abbreviated ? abbreviated[2] : name).trim().split(/\s+/);
+    const firstName = (abbreviated ? abbreviated[1] : tokens.shift())
+      .replace(/[^a-z]/gi, '')
+      .toLowerCase();
+    const lastName = tokens
+      .map((token) => token.replace(/[^a-z]/gi, '').toLowerCase())
+      .filter((token) => token && !suffixes.has(token))
+      .join('');
+    return { firstName, lastName };
+  };
+  const keeperName = getNameParts(keeper.abbreviatedName);
+  const candidates = players.filter((player) => {
+    const playerName = getNameParts(player.name);
+    return playerName.firstName.startsWith(keeperName.firstName)
+      && playerName.lastName === keeperName.lastName;
+  });
+  const expectedStatus = rosterStatusByManager[keeper.manager]?.toLowerCase();
+  return candidates.find((player) => player.status?.toLowerCase() === expectedStatus)
+    || candidates.sort((a, b) => (a.adp || Infinity) - (b.adp || Infinity))[0];
+}
+
+export default async function DraftPrepPage({ searchParams }) {
+  const query = await searchParams;
+  const requestedLeague = Array.isArray(query?.league) ? query.league[0] : query?.league;
+  const leagueKey = DRAFT_PREP_LEAGUES[requestedLeague]
+    ? requestedLeague
+    : DEFAULT_DRAFT_PREP_LEAGUE;
+  const league = DRAFT_PREP_LEAGUES[leagueKey];
+  const { priorSeason } = league;
+
+  const leagueSelector = (
+    <section className={styles['results__league-selector']} aria-labelledby="league-selector-title">
+      <div>
+        <p className={styles['results__eyebrow']}>Data source</p>
+        <h1 id="league-selector-title" className={styles['results__league-title']}>Choose a league</h1>
+      </div>
+      <div className={styles['results__league-toggle']} aria-label="Draft preparation league">
+        {Object.entries(DRAFT_PREP_LEAGUES).map(([key, option]) => (
+          <Link
+            key={key}
+            href={`/draft-prep?league=${key}`}
+            className={`${styles['results__league-option']} ${key === leagueKey ? styles['results__league-option--active'] : ''}`}
+            aria-current={key === leagueKey ? 'page' : undefined}
+          >
+            <span>{option.name}</span>
+            {!option.dataSources && <small>Data coming soon</small>}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+
+  if (!league.dataSources) {
+    return (
+      <main className={styles.results}>
+        {leagueSelector}
+        <section className={styles['results__panel']}>
+          <p className={styles['results__eyebrow']}>{league.name}</p>
+          <h2 className={styles['results__section-title']}>League data coming soon</h2>
+          <p className={styles['results__empty-note']}>
+            Add Empire&apos;s player, ADP, draft ID, and draft-pick sources to enable this view.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  // Build a list of players from the 2025 ADP file, using ADP as source of truth
+  const csvPath = path.join(process.cwd(), league.dataSources.adp);
   let playersArray = [];
   let csvRows = null;
   try {
     const csv = await fs.readFile(csvPath, 'utf8');
-    // Simple CSV parsing that handles quoted fields
-    function parseCSV(input) {
-      const lines = input.split(/\r?\n/).filter(Boolean);
-      if (lines.length === 0) return [];
-      const header = lines[0].split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(h => h.replace(/^"|"$/g, '').trim());
-      return lines.slice(1).map((line) => {
-        const cols = line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
-        const obj = {};
-        header.forEach((h, i) => { obj[h] = cols[i] ?? ''; });
-        return obj;
-      });
-    }
-
     const rows = parseCSV(csv);
     csvRows = rows;
     const map = new Map();
     for (const r of rows) {
-      const name = (r['Player'] || r['player'] || '').trim();
-      const fpRaw = (r['FPts'] || r['FPTS'] || r['fp'] || '').toString();
+      const name = (r['Player'] || r['player'] || r['player_name'] || '').trim();
+      const fpRaw = (r['FPts'] || r['FPTS'] || r['fp'] || r['fantasy_points'] || '').toString();
+      const fpPerGameRaw = (r['FP/G'] || r['fp/g'] || r['FPPerGame'] || '').toString();
+      const adpRaw = (r['ADP'] || r['adp'] || r['overall_rank'] || '').toString();
+      const status = (r['Status'] || r['status'] || r['roster_status'] || '').trim();
       const fp = parseFloat(fpRaw.replace(/[^0-9.\-]/g, '')) || 0;
+      const gamesPlayed = Number.parseFloat(r['games_played']) || 0;
+      const fpPerGame = parseFloat(fpPerGameRaw.replace(/[^0-9.\-]/g, '')) || (gamesPlayed ? fp / gamesPlayed : 0);
+      const adp = parseFloat(adpRaw.replace(/[^0-9.\-]/g, '')) || 0;
       if (!name) continue;
-      if (!map.has(name) || fp > (map.get(name).fantasyPoints || 0)) {
-        map.set(name, { name, fantasyPoints: fp, position: r['Position'] || r['position'] || null, team: r['Team'] || r['team'] || null });
+      const existing = map.get(name);
+      if (!existing || adp < (existing.adp || Infinity)) {
+        map.set(name, {
+          name,
+          fantasyPoints: fp,
+          fpPerGame,
+          adp,
+          status,
+          position: r['Position'] || r['position'] || null,
+          team: r['Team'] || r['team'] || null,
+        });
       }
     }
-    playersArray = Array.from(map.values()).sort((a, b) => (b.fantasyPoints || 0) - (a.fantasyPoints || 0));
+    playersArray = Array.from(map.values()).sort((a, b) => (a.adp || Infinity) - (b.adp || Infinity));
     // remove DST entries from CSV-derived players
     playersArray = playersArray.filter((p) => !(p.position && String(p.position).toUpperCase() === 'DST'));
-  } catch (err) {
-    // Fallback to previous implementation if CSV not available
-    const players = (priorResults && priorResults.picks ? priorResults.picks : [])
-      .concat(
-        priorResults && priorResults.managers
-          ? priorResults.managers.flatMap((m) => m.keepers || [])
-          : [],
-      )
-      .filter(Boolean)
-      .reduce((map, p) => {
-        const key = p.displayName || p.playerName;
-        if (!map.has(key) || (p.fantasyPoints || 0) > (map.get(key).fantasyPoints || 0)) {
-          map.set(key, { name: key, fantasyPoints: p.fantasyPoints || 0, position: p.position || null, team: p.team || null });
-        }
-        return map;
-      }, new Map());
+  } catch {
+    // Stay within the selected league if its ADP export is temporarily unavailable.
+    try {
+      const playerCsv = await fs.readFile(
+        path.join(process.cwd(), league.dataSources.playerData),
+        'utf8',
+      );
+      csvRows = parseCSV(playerCsv);
+      playersArray = csvRows
+        .map((row) => ({
+          name: (row.Player || row.player || row.player_name || '').trim(),
+          fantasyPoints: Number.parseFloat(row.FPts || row.FPTS || row.fantasy_points || 0) || 0,
+          fpPerGame: Number.parseFloat(row['FP/G'] || 0) || ((Number.parseFloat(row.fantasy_points) || 0) / (Number.parseFloat(row.games_played) || Infinity)),
+          adp: Number.parseFloat(row.ADP || row.RkOv || row.overall_rank || 0) || 0,
+          status: (row.Status || row.status || row.roster_status || '').trim(),
+          position: row.Position || row.position || null,
+          team: row.Team || row.team || null,
+        }))
+        .filter((player) => player.name && String(player.position).toUpperCase() !== 'DST')
+        .sort((a, b) => (a.adp || Infinity) - (b.adp || Infinity));
+    } catch {
+      playersArray = [];
+      csvRows = null;
+    }
+  }
 
-    playersArray = Array.from(players.values()).sort((a, b) => (b.fantasyPoints || 0) - (a.fantasyPoints || 0));
-    // remove DST entries from fallback players
-    playersArray = playersArray.filter((p) => !(p.position && String(p.position).toUpperCase() === 'DST'));
+  const rankingByName = new Map(
+    playerRankings.map((player) => [normalizePlayerName(player.name), player.rank]),
+  );
+  playersArray = playersArray.map((player) => {
+    const rank = rankingByName.get(normalizePlayerName(player.name));
+    return {
+      ...player,
+      rank,
+      versusAdp: rank !== undefined && player.adp ? player.adp - rank : undefined,
+    };
+  });
+
+  let draftPicks = [];
+  try {
+    const draftPicksJson = await fs.readFile(
+      path.join(process.cwd(), league.dataSources.draftPicks),
+      'utf8',
+    );
+    draftPicks = JSON.parse(draftPicksJson);
+  } catch {
+    draftPicks = [];
   }
 
   // ADP removed from Draft Prep — not needed for the manual workflow
 
-  // For now, project each manager to select the top 7 players.
-  // Keep manager keepers first (if any), then fill to 7 from the CSV-ranked players.
-  const managers = priorResults && priorResults.managers ? priorResults.managers : [];
-  // Normalization helper to compare names like "D. Achane" and "Devon Achane"
-  const norm = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
-  // If CSV includes team/status assignments, treat those as current team rosters
-  // and use them to build manager projections (top 7 per team by 2025 points).
-  let csvTeamProjections = null;
-  let excludedPlayers = new Set();
-  if (csvRows && csvRows.length > 0) {
+  let keeperSelections = [];
+  try {
+    const keeperCsv = await fs.readFile(
+      path.join(process.cwd(), league.dataSources.keepers),
+      'utf8',
+    );
+    keeperSelections = parseKeepers(parseCSV(keeperCsv));
+  } catch {
+    keeperSelections = [];
+  }
+  const hasKeeperSelections = keeperSelections.length > 0;
+  const resolvedKeepers = keeperSelections.map((keeper) => ({
+    ...keeper,
+    player: resolveKeeper(keeper, playersArray, league.rosterStatusByManager),
+  }));
+  let excludedPlayers = new Set(
+    resolvedKeepers.filter((keeper) => keeper.player).map((keeper) => normalizePlayerName(keeper.player.name)),
+  );
+  let managersProjections = [...new Set(keeperSelections.map((keeper) => keeper.manager))]
+    .map((manager) => ({
+      manager,
+      projectedPicks: resolvedKeepers
+        .filter((keeper) => keeper.manager === manager)
+        .map((keeper) => keeper.player)
+        .filter(Boolean),
+    }));
+  if (!hasKeeperSelections && csvRows) {
     const teamMap = new Map();
-    for (const r of csvRows) {
-      const status = (r['Status'] || r['status'] || '').trim();
-      const name = (r['Player'] || r['player'] || '').trim();
-      const pos = (r['Position'] || r['position'] || '').trim();
-      if (!status) continue;
-      const statusLower = status.toLowerCase();
-      if (statusLower === 'fa' || statusLower === 'null') continue;
-      if (pos && String(pos).toUpperCase() === 'DST') continue;
-      const fpRaw = (r['FPts'] || r['FPTS'] || '').toString();
-      const fp = parseFloat(fpRaw.replace(/[^0-9.\-]/g, '')) || 0;
-      const entry = { name, fantasyPoints: fp, position: pos || null, team: r['Team'] || null };
+    for (const row of csvRows) {
+      const status = (row.Status || row.status || row.roster_status || '').trim();
+      const player = playersArray.find(
+        (candidate) => normalizePlayerName(candidate.name)
+          === normalizePlayerName(row.Player || row.player || row.player_name),
+      );
+      if (!status || ['fa', 'null'].includes(status.toLowerCase()) || !player) continue;
       if (!teamMap.has(status)) teamMap.set(status, []);
-      teamMap.get(status).push(entry);
+      teamMap.get(status).push(player);
     }
-
-    csvTeamProjections = Array.from(teamMap.entries()).map(([status, players]) => {
-      const sorted = players.sort((a, b) => (b.fantasyPoints || 0) - (a.fantasyPoints || 0));
-      return { manager: status, projectedPicks: sorted.slice(0, 7) };
-    });
-
-    // Only exclude players who are in the CSV-derived top-7 projections.
-    const csvProjectedSet = new Set();
-    csvTeamProjections.forEach((tp) => {
-      (tp.projectedPicks || []).forEach((p) => {
-        if (p && p.name) csvProjectedSet.add(norm(p.name));
-      });
-    });
-    excludedPlayers = csvProjectedSet;
-  } else {
-    const allKeepers = new Set();
-    managers.forEach((m) => {
-      (m.keepers || []).forEach((k) => {
-        const kn = (k.displayName || k.playerName || '').trim();
-        if (kn) allKeepers.add(kn);
-      });
-    });
-
-    excludedPlayers = new Set(Array.from(allKeepers).map(norm));
-    if (priorResults && priorResults.picks) {
-      priorResults.picks.forEach((p) => {
-        const n = (p.displayName || p.playerName || '').trim();
-        if (n) excludedPlayers.add(norm(n));
-      });
-    }
-    managers.forEach((m) => {
-      (m.picks || []).forEach((p) => {
-        const n = (p.displayName || p.playerName || '').trim();
-        if (n) excludedPlayers.add(norm(n));
-      });
-    });
+    managersProjections = [...teamMap.entries()].map(([manager, players]) => ({
+      manager,
+      projectedPicks: players.sort((a, b) => (a.adp || Infinity) - (b.adp || Infinity)).slice(0, 7),
+    }));
+    excludedPlayers = new Set(
+      managersProjections.flatMap(({ projectedPicks }) => projectedPicks.map((player) => normalizePlayerName(player.name))),
+    );
   }
 
-  let managersProjections = [];
-  if (csvTeamProjections) {
-    managersProjections = csvTeamProjections;
-  } else {
-    managersProjections = managers.map((manager) => {
-    const projected = [];
-    const seen = new Set();
-    // add keepers first
-    (manager.keepers || []).forEach((k) => {
-      const kn = (k.displayName || k.playerName || '').trim();
-      if (!kn) return;
-      const found = playersArray.find((p) => norm(p.name) === norm(kn));
-      // Only include keepers that match a non-DST player from the CSV/ranked list
-      if (found) {
-        projected.push(found);
-        seen.add(found.name);
-      }
-    });
-
-    for (const p of playersArray) {
-      if (projected.length >= 7) break;
-      if (seen.has(p.name)) continue;
-      projected.push(p);
-      seen.add(p.name);
-    }
-
-    return { manager: manager.name, projectedPicks: projected };
-    });
-  }
-
-  // Draftable players: players not currently kept or previously picked, sorted by fantasy points
-  let draftablePlayers = playersArray.filter((p) => !excludedPlayers.has(norm(p.name)));
-  // Limit to top 100 draftable players
-  draftablePlayers = draftablePlayers.slice(0, 100);
+  // Draftable players: players not currently in any manager's projected top 7
+  let draftablePlayers = playersArray.filter(
+    (player) => !excludedPlayers.has(normalizePlayerName(player.name)),
+  );
+  const draftPickPositions = [...new Set(draftPicks.map((p) => p.overallPick))];
+  const maxDraftPick = draftPickPositions.length > 0 ? Math.max(...draftPickPositions) : 100;
+  const visibleCount = Math.max(100, maxDraftPick);
+  draftablePlayers = draftablePlayers.slice(0, visibleCount);
 
   return (
     <main className={styles["results"]}>
-      <header className={styles["results__hero"]}>
-        <div>
-          <p className={styles["results__eyebrow"]}>Draft Preparation</p>
-          <h1 className={styles["results__title"]}>Draft Prep — {priorSeason} results</h1>
-          <p className={styles["results__lede"]}>Use prior-season fantasy points to prepare for your upcoming draft.</p>
-        </div>
-      </header>
+      {leagueSelector}
 
       <section className={styles["results__panel"]}>
         <div className={styles["results__panel-heading"]}>
           <div>
-            <p className={styles["results__eyebrow"]}>Top Players</p>
-            <h2 className={styles["results__section-title"]}>Top players by {priorSeason} fantasy points</h2>
+            <p className={styles["results__eyebrow"]}>Free Agents</p>
+            <h2 className={styles["results__section-title"]}>Free Agents — sorted by 2026 ADP</h2>
           </div>
-          <p className={styles["results__panel-note"]}>Showing top 50 by prior-season scoring</p>
+          <p className={styles["results__panel-note"]}>Sortable by player, status, preferred rank, ADP, versus ADP, total FPts, and FP / G</p>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
-          <ol>
-            {playersArray.slice(0, 50).map((p) => (
-              <li key={p.name}>{p.name} — {p.fantasyPoints?.toFixed?.(2) ?? p.fantasyPoints} pts {p.position ? `(${p.position})` : ''} {p.team ? `· ${p.team}` : ''}</li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      
-
-      <section className={styles["results__panel"]}>
-        <div className={styles["results__panel-heading"]}>
-          <div>
-            <p className={styles["results__eyebrow"]}>Draftable Players</p>
-            <h2 className={styles["results__section-title"]}>Draftable Players — ranked by 2025 fantasy points</h2>
-          </div>
-          <p className={styles["results__panel-note"]}>Excludes confirmed keepers</p>
-        </div>
-
-        <div style={{ marginTop: '1rem' }}>
-          <ol>
-            {draftablePlayers.map((p) => (
-              <li key={p.name}>{p.name} — {p.fantasyPoints?.toFixed?.(2) ?? p.fantasyPoints} pts {p.position ? `(${p.position})` : ''} {p.team ? `· ${p.team}` : ''}</li>
-            ))}
-          </ol>
-        </div>
+        <DraftableTable
+          players={draftablePlayers}
+          draftPicks={draftPicks}
+          keptPlayerCount={league.keptPlayerCount}
+        />
       </section>
 
       <section className={styles["results__panel"]}>
         <div className={styles["results__panel-heading"]}>
           <div>
-            <p className={styles["results__eyebrow"]}>Team Projections</p>
-            <h2 className={styles["results__section-title"]}>Projected top 7 per team (CSV roster)</h2>
+            <p className={styles["results__eyebrow"]}>{hasKeeperSelections ? 'Final Keepers' : 'Team Projections'}</p>
+            <h2 className={styles["results__section-title"]}>{hasKeeperSelections ? 'Final seven keepers per team' : 'Projected top 7 per team'}</h2>
           </div>
-          <p className={styles["results__panel-note"]}>Status column in CSV is treated as team/GM assignment</p>
+          <p className={styles["results__panel-note"]}>{hasKeeperSelections ? 'From the 2026 keeper selections' : 'Based on roster status and ADP'}</p>
         </div>
 
         <div style={{ marginTop: '1rem', overflowX: 'auto' }}>

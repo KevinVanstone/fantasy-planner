@@ -36,6 +36,67 @@ $best: #155a37;
     #17212d;
 }
 
+.results__league-selector {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.6rem;
+  background: #17212d;
+  color: #f7f0e6;
+  box-shadow: 0 24px 60px rgba(14, 22, 31, 0.22);
+}
+
+.results__league-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+
+.results__league-toggle {
+  padding: 0.3rem;
+  display: flex;
+  gap: 0.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.results__league-option {
+  min-width: 10rem;
+  padding: 0.7rem 1rem;
+  display: grid;
+  gap: 0.15rem;
+  border-radius: 0.75rem;
+  color: #aebbc7;
+  text-align: center;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.results__league-option small {
+  color: #8fa0ae;
+  font-size: 0.68rem;
+}
+
+.results__league-option:hover,
+.results__league-option--active {
+  background: #f7f0e6;
+  color: #17212d;
+}
+
+.results__league-option--active small {
+  color: #526171;
+}
+
+.results__empty-note {
+  margin-top: 0.8rem;
+  color: #aebbc7;
+  line-height: 1.6;
+}
+
 .results__eyebrow {
   color: #e8a477;
   font-family: var(--font-mono), monospace;
@@ -218,6 +279,70 @@ $best: #155a37;
   font-family: var(--font-mono), monospace;
   font-size: 0.66rem;
   opacity: 0.7;
+}
+
+.results__sortable-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.results__sortable-table th,
+.results__sortable-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem;
+}
+
+.results__sortable-table th {
+  cursor: pointer;
+  color: #f7f0e6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.results__sortable-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.results__pick-highlight {
+  background: rgba(97, 144, 255, 0.12);
+}
+
+.results__pick-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(97, 144, 255, 0.2);
+  color: #d7e6ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.results__sort-headerActive {
+  color: #aebbc7;
+}
+
+.results__sort-arrow {
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.results__versus-adp--positive {
+  color: #79c989;
+  font-weight: 700;
+}
+
+.results__versus-adp--negative {
+  color: #ef8f87;
+  font-weight: 700;
 }
 
 .results__draft-room {
@@ -504,6 +629,19 @@ $best: #155a37;
 }
 
 @media (max-width: 640px) {
+  .results__league-selector {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .results__league-toggle {
+    width: 100%;
+  }
+
+  .results__league-option {
+    min-width: 0;
+    flex: 1;
+  }
   .results {
     width: min(100% - 1rem, 1440px);
     padding-top: 0.75rem;

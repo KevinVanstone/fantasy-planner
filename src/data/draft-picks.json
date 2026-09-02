@@ -1,0 +1,17 @@
+[
+  { "round": 1, "pick": 1, "overallPick": 1 },
+  { "round": 2, "pick": 1, "overallPick": 11 },
+  { "round": 2, "pick": 10, "overallPick": 20 },
+  { "round": 3, "pick": 1, "overallPick": 21 },
+  { "round": 3, "pick": 9, "overallPick": 29 },
+  { "round": 4, "pick": 4, "overallPick": 34 },
+  { "round": 4, "pick": 10, "overallPick": 40 },
+  { "round": 5, "pick": 1, "overallPick": 41 },
+  { "round": 5, "pick": 10, "overallPick": 50 },
+  { "round": 6, "pick": 10, "overallPick": 60 },
+  { "round": 10, "pick": 10, "overallPick": 100 },
+  { "round": 11, "pick": 1, "overallPick": 101 },
+  { "round": 12, "pick": 10, "overallPick": 120 },
+  { "round": 13, "pick": 1, "overallPick": 121 },
+  { "round": 14, "pick": 10, "overallPick": 140 }
+]

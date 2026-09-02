@@ -1,4 +1,5 @@
 import "./globals.scss";
+import { Suspense } from "react";
 import SiteHeader from "@/components/SiteHeader/SiteHeader";
 import { getAvailableLeagueSeasons } from "@/lib/leagueData";
 
@@ -20,7 +21,9 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <SiteHeader seasons={seasons} />
+        <Suspense fallback={null}>
+          <SiteHeader seasons={seasons} />
+        </Suspense>
         {children}
       </body>
     </html>

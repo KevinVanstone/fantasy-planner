@@ -15,6 +15,10 @@ const MENU_ITEMS = [
     label: "Results"
   },
   {
+    href: "/draft-prep",
+    label: "Draft Prep"
+  },
+  {
     href: "/settings",
     label: "League Settings"
   }
