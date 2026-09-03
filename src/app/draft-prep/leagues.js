@@ -5,7 +5,7 @@ export const DRAFT_PREP_LEAGUES = {
     draftSeason: 2026,
     keptPlayerCount: 70,
     dataSources: {
-      playerData: 'src/data/2025-player-data.csv',
+      playerData: "src/data/School's In Session - Free Agents.csv",
       adp: 'src/data/2025-players-adp.csv',
       keepers: "src/data/School's in Session Keepers - 2026 Keepers.csv",
       adpDraftIds: 'src/data/adpDraftIds.json',

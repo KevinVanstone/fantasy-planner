@@ -1,0 +1,2507 @@
+{
+  "type": "SuperFlex rankings",
+  "source": "FantasyPros",
+  "player_count": 250,
+  "players": [
+    {
+      "rank": 1,
+      "player": "Josh Allen",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "QB",
+      "vs_ecr": 0,
+      "vs_adp": 1,
+      "source_url": "https://www.fantasypros.com/nfl/players/josh-allen-qb.php"
+    },
+    {
+      "rank": 2,
+      "player": "Drake Maye",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": 1,
+      "vs_adp": 8,
+      "source_url": "https://www.fantasypros.com/nfl/players/drake-maye.php"
+    },
+    {
+      "rank": 3,
+      "player": "Lamar Jackson",
+      "team": "BAL",
+      "bye_week": 13,
+      "position": "QB",
+      "vs_ecr": -1,
+      "vs_adp": 3,
+      "source_url": "https://www.fantasypros.com/nfl/players/lamar-jackson.php"
+    },
+    {
+      "rank": 4,
+      "player": "Joe Burrow",
+      "team": "CIN",
+      "bye_week": 6,
+      "position": "QB",
+      "vs_ecr": 0,
+      "vs_adp": 9,
+      "source_url": "https://www.fantasypros.com/nfl/players/joe-burrow.php"
+    },
+    {
+      "rank": 5,
+      "player": "Jalen Hurts",
+      "team": "PHI",
+      "bye_week": 10,
+      "position": "QB",
+      "vs_ecr": 0,
+      "vs_adp": 17,
+      "source_url": "https://www.fantasypros.com/nfl/players/jalen-hurts.php"
+    },
+    {
+      "rank": 6,
+      "player": "Jayden Daniels",
+      "team": "WAS",
+      "bye_week": 7,
+      "position": "QB",
+      "vs_ecr": 0,
+      "vs_adp": 9,
+      "source_url": "https://www.fantasypros.com/nfl/players/jayden-daniels.php"
+    },
+    {
+      "rank": 7,
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": 0,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/jahmyr-gibbs.php"
+    },
+    {
+      "rank": 8,
+      "player": "Dak Prescott",
+      "team": "DAL",
+      "bye_week": 14,
+      "position": "QB",
+      "vs_ecr": 8,
+      "vs_adp": 23,
+      "source_url": "https://www.fantasypros.com/nfl/players/dak-prescott.php"
+    },
+    {
+      "rank": 9,
+      "player": "Trevor Lawrence",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "QB",
+      "vs_ecr": 6,
+      "vs_adp": 23,
+      "source_url": "https://www.fantasypros.com/nfl/players/trevor-lawrence.php"
+    },
+    {
+      "rank": 10,
+      "player": "Bijan Robinson",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -1,
+      "vs_adp": -7,
+      "source_url": "https://www.fantasypros.com/nfl/players/bijan-robinson.php"
+    },
+    {
+      "rank": 11,
+      "player": "Ja'Marr Chase",
+      "team": "CIN",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": -7,
+      "source_url": "https://www.fantasypros.com/nfl/players/jamarr-chase.php"
+    },
+    {
+      "rank": 12,
+      "player": "Puka Nacua",
+      "team": "LAR",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 0,
+      "vs_adp": -7,
+      "source_url": "https://www.fantasypros.com/nfl/players/puka-nacua.php"
+    },
+    {
+      "rank": 13,
+      "player": "Jaxon Smith-Njigba",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 0,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/jaxon-smith-njigba.php"
+    },
+    {
+      "rank": 14,
+      "player": "Christian McCaffrey",
+      "team": "SF",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": 4,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/christian-mccaffrey.php"
+    },
+    {
+      "rank": 15,
+      "player": "Jonathan Taylor",
+      "team": "IND",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": 2,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/jonathan-taylor.php"
+    },
+    {
+      "rank": 16,
+      "player": "Amon-Ra St. Brown",
+      "team": "DET",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": -2,
+      "vs_adp": -5,
+      "source_url": "https://www.fantasypros.com/nfl/players/amonra-stbrown.php"
+    },
+    {
+      "rank": 17,
+      "player": "Justin Jefferson",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": 5,
+      "vs_adp": 1,
+      "source_url": "https://www.fantasypros.com/nfl/players/justin-jefferson.php"
+    },
+    {
+      "rank": 18,
+      "player": "Jaxson Dart",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "QB",
+      "vs_ecr": 6,
+      "vs_adp": 16,
+      "source_url": "https://www.fantasypros.com/nfl/players/jaxson-dart.php"
+    },
+    {
+      "rank": 19,
+      "player": "Caleb Williams",
+      "team": "CHI",
+      "bye_week": 10,
+      "position": "QB",
+      "vs_ecr": -11,
+      "vs_adp": 4,
+      "source_url": "https://www.fantasypros.com/nfl/players/caleb-williams.php"
+    },
+    {
+      "rank": 20,
+      "player": "James Cook III",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": -1,
+      "vs_adp": -8,
+      "source_url": "https://www.fantasypros.com/nfl/players/james-cook.php"
+    },
+    {
+      "rank": 21,
+      "player": "Chase Brown",
+      "team": "CIN",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": 4,
+      "vs_adp": 4,
+      "source_url": "https://www.fantasypros.com/nfl/players/chase-brown.php"
+    },
+    {
+      "rank": 22,
+      "player": "De'Von Achane",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": 10,
+      "vs_adp": -2,
+      "source_url": "https://www.fantasypros.com/nfl/players/devon-achane.php"
+    },
+    {
+      "rank": 23,
+      "player": "Brock Purdy",
+      "team": "SF",
+      "bye_week": 8,
+      "position": "QB",
+      "vs_ecr": -2,
+      "vs_adp": 22,
+      "source_url": "https://www.fantasypros.com/nfl/players/brock-purdy.php"
+    },
+    {
+      "rank": 24,
+      "player": "Patrick Mahomes II",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "QB",
+      "vs_ecr": 2,
+      "vs_adp": 15,
+      "source_url": "https://www.fantasypros.com/nfl/players/patrick-mahomes.php"
+    },
+    {
+      "rank": 25,
+      "player": "A.J. Brown",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 2,
+      "vs_adp": 3,
+      "source_url": "https://www.fantasypros.com/nfl/players/aj-brown.php"
+    },
+    {
+      "rank": 26,
+      "player": "CeeDee Lamb",
+      "team": "DAL",
+      "bye_week": 14,
+      "position": "WR",
+      "vs_ecr": -6,
+      "vs_adp": -10,
+      "source_url": "https://www.fantasypros.com/nfl/players/ceedee-lamb.php"
+    },
+    {
+      "rank": 27,
+      "player": "Saquon Barkley",
+      "team": "PHI",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": 1,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/saquon-barkley.php"
+    },
+    {
+      "rank": 28,
+      "player": "Derrick Henry",
+      "team": "BAL",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": 9,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/derrick-henry.php"
+    },
+    {
+      "rank": 29,
+      "player": "Matthew Stafford",
+      "team": "LAR",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": 2,
+      "vs_adp": 17,
+      "source_url": "https://www.fantasypros.com/nfl/players/matthew-stafford.php"
+    },
+    {
+      "rank": 30,
+      "player": "Justin Herbert",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "QB",
+      "vs_ecr": -19,
+      "vs_adp": -3,
+      "source_url": "https://www.fantasypros.com/nfl/players/justin-herbert.php"
+    },
+    {
+      "rank": 31,
+      "player": "Bo Nix",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "QB",
+      "vs_ecr": -8,
+      "vs_adp": 11,
+      "source_url": "https://www.fantasypros.com/nfl/players/bo-nix.php"
+    },
+    {
+      "rank": 32,
+      "player": "Malik Willis",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "QB",
+      "vs_ecr": 20,
+      "vs_adp": 49,
+      "source_url": "https://www.fantasypros.com/nfl/players/malik-willis.php"
+    },
+    {
+      "rank": 33,
+      "player": "Kenneth Walker III",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "RB",
+      "vs_ecr": 0,
+      "vs_adp": -7,
+      "source_url": "https://www.fantasypros.com/nfl/players/kenneth-walker-rb.php"
+    },
+    {
+      "rank": 34,
+      "player": "Omarion Hampton",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": 0,
+      "vs_adp": -10,
+      "source_url": "https://www.fantasypros.com/nfl/players/omarion-hampton.php"
+    },
+    {
+      "rank": 35,
+      "player": "Brock Bowers",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "TE",
+      "vs_ecr": 1,
+      "vs_adp": -21,
+      "source_url": "https://www.fantasypros.com/nfl/players/brock-bowers.php"
+    },
+    {
+      "rank": 36,
+      "player": "Trey McBride",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "TE",
+      "vs_ecr": 6,
+      "vs_adp": -17,
+      "source_url": "https://www.fantasypros.com/nfl/players/trey-mcbride.php"
+    },
+    {
+      "rank": 37,
+      "player": "George Pickens",
+      "team": "DAL",
+      "bye_week": 14,
+      "position": "WR",
+      "vs_ecr": 2,
+      "vs_adp": 0,
+      "source_url": "https://www.fantasypros.com/nfl/players/george-pickens.php"
+    },
+    {
+      "rank": 38,
+      "player": "Chris Olave",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": 3,
+      "vs_adp": 3,
+      "source_url": "https://www.fantasypros.com/nfl/players/chris-olave.php"
+    },
+    {
+      "rank": 39,
+      "player": "Jared Goff",
+      "team": "DET",
+      "bye_week": 6,
+      "position": "QB",
+      "vs_ecr": -9,
+      "vs_adp": 11,
+      "source_url": "https://www.fantasypros.com/nfl/players/jared-goff.php"
+    },
+    {
+      "rank": 40,
+      "player": "Kyler Murray",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "QB",
+      "vs_ecr": -2,
+      "vs_adp": 22,
+      "source_url": "https://www.fantasypros.com/nfl/players/kyler-murray.php"
+    },
+    {
+      "rank": 41,
+      "player": "Nico Collins",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": -6,
+      "vs_adp": -8,
+      "source_url": "https://www.fantasypros.com/nfl/players/nico-collins.php"
+    },
+    {
+      "rank": 42,
+      "player": "Ashton Jeanty",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": -2,
+      "vs_adp": -25,
+      "source_url": "https://www.fantasypros.com/nfl/players/ashton-jeanty.php"
+    },
+    {
+      "rank": 43,
+      "player": "Kyren Williams",
+      "team": "LAR",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": 7,
+      "vs_adp": 1,
+      "source_url": "https://www.fantasypros.com/nfl/players/kyren-williams.php"
+    },
+    {
+      "rank": 44,
+      "player": "Javonte Williams",
+      "team": "DAL",
+      "bye_week": 14,
+      "position": "RB",
+      "vs_ecr": 7,
+      "vs_adp": 3,
+      "source_url": "https://www.fantasypros.com/nfl/players/javonte-williams.php"
+    },
+    {
+      "rank": 45,
+      "player": "Drake London",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -16,
+      "vs_adp": -16,
+      "source_url": "https://www.fantasypros.com/nfl/players/drake-london.php"
+    },
+    {
+      "rank": 46,
+      "player": "Zay Flowers",
+      "team": "BAL",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 1,
+      "vs_adp": 7,
+      "source_url": "https://www.fantasypros.com/nfl/players/zay-flowers.php"
+    },
+    {
+      "rank": 47,
+      "player": "Tee Higgins",
+      "team": "CIN",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": 6,
+      "vs_adp": 5,
+      "source_url": "https://www.fantasypros.com/nfl/players/tee-higgins.php"
+    },
+    {
+      "rank": 48,
+      "player": "DeVonta Smith",
+      "team": "PHI",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -3,
+      "vs_adp": 3,
+      "source_url": "https://www.fantasypros.com/nfl/players/devonta-smith.php"
+    },
+    {
+      "rank": 49,
+      "player": "Rashee Rice",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": -11,
+      "source_url": "https://www.fantasypros.com/nfl/players/rashee-rice.php"
+    },
+    {
+      "rank": 50,
+      "player": "Malik Nabers",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": -6,
+      "vs_adp": -10,
+      "source_url": "https://www.fantasypros.com/nfl/players/malik-nabers.php"
+    },
+    {
+      "rank": 51,
+      "player": "Travis Etienne Jr.",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": 11,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/travis-etienne.php"
+    },
+    {
+      "rank": 52,
+      "player": "Breece Hall",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": 2,
+      "vs_adp": -9,
+      "source_url": "https://www.fantasypros.com/nfl/players/breece-hall.php"
+    },
+    {
+      "rank": 53,
+      "player": "Colston Loveland",
+      "team": "CHI",
+      "bye_week": 10,
+      "position": "TE",
+      "vs_ecr": 6,
+      "vs_adp": -17,
+      "source_url": "https://www.fantasypros.com/nfl/players/colston-loveland.php"
+    },
+    {
+      "rank": 54,
+      "player": "Baker Mayfield",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "QB",
+      "vs_ecr": -8,
+      "vs_adp": 5,
+      "source_url": "https://www.fantasypros.com/nfl/players/baker-mayfield.php"
+    },
+    {
+      "rank": 55,
+      "player": "Jordan Love",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": -12,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/jordan-love.php"
+    },
+    {
+      "rank": 56,
+      "player": "Daniel Jones",
+      "team": "IND",
+      "bye_week": 13,
+      "position": "QB",
+      "vs_ecr": 21,
+      "vs_adp": 33,
+      "source_url": "https://www.fantasypros.com/nfl/players/daniel-jones.php"
+    },
+    {
+      "rank": 57,
+      "player": "Bucky Irving",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": 12,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/bucky-irving.php"
+    },
+    {
+      "rank": 58,
+      "player": "D'Andre Swift",
+      "team": "CHI",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": 5,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/dandre-swift.php"
+    },
+    {
+      "rank": 59,
+      "player": "Tetairoa McMillan",
+      "team": "CAR",
+      "bye_week": 5,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": -3,
+      "source_url": "https://www.fantasypros.com/nfl/players/tetairoa-mcmillan.php"
+    },
+    {
+      "rank": 60,
+      "player": "Ladd McConkey",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": -4,
+      "vs_adp": -5,
+      "source_url": "https://www.fantasypros.com/nfl/players/ladd-mcconkey.php"
+    },
+    {
+      "rank": 61,
+      "player": "Garrett Wilson",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": -4,
+      "vs_adp": -3,
+      "source_url": "https://www.fantasypros.com/nfl/players/garrett-wilson.php"
+    },
+    {
+      "rank": 62,
+      "player": "Emeka Egbuka",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": -2,
+      "source_url": "https://www.fantasypros.com/nfl/players/emeka-egbuka.php"
+    },
+    {
+      "rank": 63,
+      "player": "Jaylen Waddle",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -8,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/jaylen-waddle.php"
+    },
+    {
+      "rank": 64,
+      "player": "Tyler Shough",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "QB",
+      "vs_ecr": -15,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/tyler-shough.php"
+    },
+    {
+      "rank": 65,
+      "player": "C.J. Stroud",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "QB",
+      "vs_ecr": 2,
+      "vs_adp": 17,
+      "source_url": "https://www.fantasypros.com/nfl/players/cj-stroud.php"
+    },
+    {
+      "rank": 66,
+      "player": "Mike Evans",
+      "team": "SF",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": 15,
+      "vs_adp": 17,
+      "source_url": "https://www.fantasypros.com/nfl/players/mike-evans.php"
+    },
+    {
+      "rank": 67,
+      "player": "Quinshon Judkins",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": 9,
+      "vs_adp": 1,
+      "source_url": "https://www.fantasypros.com/nfl/players/quinshon-judkins.php"
+    },
+    {
+      "rank": 68,
+      "player": "Jeremiyah Love",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "RB",
+      "vs_ecr": -8,
+      "vs_adp": -33,
+      "source_url": "https://www.fantasypros.com/nfl/players/jeremiyah-love.php"
+    },
+    {
+      "rank": 69,
+      "player": "Tucker Kraft",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": 17,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/tucker-kraft.php"
+    },
+    {
+      "rank": 70,
+      "player": "DJ Moore",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": 4,
+      "vs_adp": 7,
+      "source_url": "https://www.fantasypros.com/nfl/players/dj-moore-wr.php"
+    },
+    {
+      "rank": 71,
+      "player": "Davante Adams",
+      "team": "LAR",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -5,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/davante-adams.php"
+    },
+    {
+      "rank": 72,
+      "player": "Jameson Williams",
+      "team": "DET",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": -4,
+      "vs_adp": 7,
+      "source_url": "https://www.fantasypros.com/nfl/players/jameson-williams.php"
+    },
+    {
+      "rank": 73,
+      "player": "Parker Washington",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": 10,
+      "vs_adp": 18,
+      "source_url": "https://www.fantasypros.com/nfl/players/parker-washington.php"
+    },
+    {
+      "rank": 74,
+      "player": "David Montgomery",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": -1,
+      "vs_adp": -7,
+      "source_url": "https://www.fantasypros.com/nfl/players/david-montgomery.php"
+    },
+    {
+      "rank": 75,
+      "player": "Bhayshul Tuten",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": 5,
+      "vs_adp": -4,
+      "source_url": "https://www.fantasypros.com/nfl/players/bhayshul-tuten.php"
+    },
+    {
+      "rank": 76,
+      "player": "Rhamondre Stevenson",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": 9,
+      "vs_adp": 16,
+      "source_url": "https://www.fantasypros.com/nfl/players/rhamondre-stevenson.php"
+    },
+    {
+      "rank": 77,
+      "player": "Jonathon Brooks",
+      "team": "CAR",
+      "bye_week": 5,
+      "position": "RB",
+      "vs_ecr": 21,
+      "vs_adp": 31,
+      "source_url": "https://www.fantasypros.com/nfl/players/jonathon-brooks.php"
+    },
+    {
+      "rank": 78,
+      "player": "Sam Darnold",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": -6,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/sam-darnold.php"
+    },
+    {
+      "rank": 79,
+      "player": "Cam Ward",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "QB",
+      "vs_ecr": 0,
+      "vs_adp": 11,
+      "source_url": "https://www.fantasypros.com/nfl/players/cam-ward.php"
+    },
+    {
+      "rank": 80,
+      "player": "Bryce Young",
+      "team": "CAR",
+      "bye_week": 5,
+      "position": "QB",
+      "vs_ecr": 10,
+      "vs_adp": 19,
+      "source_url": "https://www.fantasypros.com/nfl/players/bryce-young.php"
+    },
+    {
+      "rank": 81,
+      "player": "Tyler Warren",
+      "team": "IND",
+      "bye_week": 13,
+      "position": "TE",
+      "vs_ecr": -11,
+      "vs_adp": -33,
+      "source_url": "https://www.fantasypros.com/nfl/players/tyler-warren.php"
+    },
+    {
+      "rank": 82,
+      "player": "Luther Burden III",
+      "team": "CHI",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -17,
+      "vs_adp": -13,
+      "source_url": "https://www.fantasypros.com/nfl/players/luther-burden-iii.php"
+    },
+    {
+      "rank": 83,
+      "player": "Terry McLaurin",
+      "team": "WAS",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": -19,
+      "vs_adp": -9,
+      "source_url": "https://www.fantasypros.com/nfl/players/terry-mclaurin.php"
+    },
+    {
+      "rank": 84,
+      "player": "Christian Watson",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -9,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/christian-watson.php"
+    },
+    {
+      "rank": 85,
+      "player": "Rome Odunze",
+      "team": "CHI",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -7,
+      "vs_adp": 0,
+      "source_url": "https://www.fantasypros.com/nfl/players/rome-odunze.php"
+    },
+    {
+      "rank": 86,
+      "player": "Courtland Sutton",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": 14,
+      "vs_adp": 18,
+      "source_url": "https://www.fantasypros.com/nfl/players/courtland-sutton.php"
+    },
+    {
+      "rank": 87,
+      "player": "Jadarian Price",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -5,
+      "vs_adp": -3,
+      "source_url": "https://www.fantasypros.com/nfl/players/jadarian-price.php"
+    },
+    {
+      "rank": 88,
+      "player": "MarShawn Lloyd",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": 16,
+      "vs_adp": 78,
+      "source_url": "https://www.fantasypros.com/nfl/players/marshawn-lloyd.php"
+    },
+    {
+      "rank": 89,
+      "player": "TreVeyon Henderson",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -5,
+      "vs_adp": -19,
+      "source_url": "https://www.fantasypros.com/nfl/players/treveyon-henderson.php"
+    },
+    {
+      "rank": 90,
+      "player": "Cam Skattebo",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": -19,
+      "vs_adp": -36,
+      "source_url": "https://www.fantasypros.com/nfl/players/cam-skattebo.php"
+    },
+    {
+      "rank": 91,
+      "player": "Carnell Tate",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "WR",
+      "vs_ecr": -2,
+      "vs_adp": -3,
+      "source_url": "https://www.fantasypros.com/nfl/players/carnell-tate.php"
+    },
+    {
+      "rank": 92,
+      "player": "DK Metcalf",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "WR",
+      "vs_ecr": 1,
+      "vs_adp": 8,
+      "source_url": "https://www.fantasypros.com/nfl/players/dk-metcalf.php"
+    },
+    {
+      "rank": 93,
+      "player": "Marvin Harrison Jr.",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "WR",
+      "vs_ecr": -6,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/marvin-harrison-jr.php"
+    },
+    {
+      "rank": 94,
+      "player": "George Kittle",
+      "team": "SF",
+      "bye_week": 8,
+      "position": "TE",
+      "vs_ecr": 15,
+      "vs_adp": -1,
+      "source_url": "https://www.fantasypros.com/nfl/players/george-kittle.php"
+    },
+    {
+      "rank": 95,
+      "player": "Rico Dowdle",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "RB",
+      "vs_ecr": 1,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/rico-dowdle.php"
+    },
+    {
+      "rank": 96,
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "RB",
+      "vs_ecr": -5,
+      "vs_adp": 1,
+      "source_url": "https://www.fantasypros.com/nfl/players/tony-pollard.php"
+    },
+    {
+      "rank": 97,
+      "player": "Tyler Allgeier",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "RB",
+      "vs_ecr": 43,
+      "vs_adp": 48,
+      "source_url": "https://www.fantasypros.com/nfl/players/tyler-allgeier.php"
+    },
+    {
+      "rank": 98,
+      "player": "Quentin Johnston",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": 3,
+      "vs_adp": 25,
+      "source_url": "https://www.fantasypros.com/nfl/players/quentin-johnston.php"
+    },
+    {
+      "rank": 99,
+      "player": "Alec Pierce",
+      "team": "IND",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 9,
+      "vs_adp": 16,
+      "source_url": "https://www.fantasypros.com/nfl/players/alec-pierce.php"
+    },
+    {
+      "rank": 100,
+      "player": "Stefon Diggs",
+      "team": "WAS",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": 13,
+      "vs_adp": 33,
+      "source_url": "https://www.fantasypros.com/nfl/players/stefon-diggs.php"
+    },
+    {
+      "rank": 101,
+      "player": "Aaron Rodgers",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "QB",
+      "vs_ecr": 21,
+      "vs_adp": 16,
+      "source_url": "https://www.fantasypros.com/nfl/players/aaron-rodgers.php"
+    },
+    {
+      "rank": 102,
+      "player": "Jacoby Brissett",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "QB",
+      "vs_ecr": 4,
+      "vs_adp": 18,
+      "source_url": "https://www.fantasypros.com/nfl/players/jacoby-brissett.php"
+    },
+    {
+      "rank": 103,
+      "player": "Geno Smith",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "QB",
+      "vs_ecr": 29,
+      "vs_adp": 26,
+      "source_url": "https://www.fantasypros.com/nfl/players/geno-smith.php"
+    },
+    {
+      "rank": 104,
+      "player": "Kyle Pitts Sr.",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": -5,
+      "vs_adp": -24,
+      "source_url": "https://www.fantasypros.com/nfl/players/kyle-pitts.php"
+    },
+    {
+      "rank": 105,
+      "player": "Harold Fannin Jr.",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": -11,
+      "vs_adp": -27,
+      "source_url": "https://www.fantasypros.com/nfl/players/harold-fannin-jr.php"
+    },
+    {
+      "rank": 106,
+      "player": "Brian Thomas Jr.",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": -14,
+      "vs_adp": -12,
+      "source_url": "https://www.fantasypros.com/nfl/players/brian-thomas-jr.php"
+    },
+    {
+      "rank": 107,
+      "player": "Michael Pittman Jr.",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "WR",
+      "vs_ecr": -4,
+      "vs_adp": 17,
+      "source_url": "https://www.fantasypros.com/nfl/players/michael-pittman.php"
+    },
+    {
+      "rank": 108,
+      "player": "Jalen Coker",
+      "team": "CAR",
+      "bye_week": 5,
+      "position": "WR",
+      "vs_ecr": 33,
+      "vs_adp": 45,
+      "source_url": "https://www.fantasypros.com/nfl/players/jalen-coker.php"
+    },
+    {
+      "rank": 109,
+      "player": "Makai Lemon",
+      "team": "PHI",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": 14,
+      "vs_adp": 9,
+      "source_url": "https://www.fantasypros.com/nfl/players/makai-lemon.php"
+    },
+    {
+      "rank": 110,
+      "player": "Chris Godwin Jr.",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -15,
+      "vs_adp": 1,
+      "source_url": "https://www.fantasypros.com/nfl/players/chris-godwin.php"
+    },
+    {
+      "rank": 111,
+      "player": "Jordan Addison",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": 9,
+      "vs_adp": 15,
+      "source_url": "https://www.fantasypros.com/nfl/players/jordan-addison.php"
+    },
+    {
+      "rank": 112,
+      "player": "Jaylen Warren",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "RB",
+      "vs_ecr": -24,
+      "vs_adp": -25,
+      "source_url": "https://www.fantasypros.com/nfl/players/jaylen-warren.php"
+    },
+    {
+      "rank": 113,
+      "player": "J.K. Dobbins",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": -11,
+      "vs_adp": -1,
+      "source_url": "https://www.fantasypros.com/nfl/players/jk-dobbins.php"
+    },
+    {
+      "rank": 114,
+      "player": "Jordan Mason",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": 0,
+      "vs_adp": 8,
+      "source_url": "https://www.fantasypros.com/nfl/players/jordan-mason.php"
+    },
+    {
+      "rank": 115,
+      "player": "Jacory Croskey-Merritt",
+      "team": "WAS",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": 0,
+      "vs_adp": 13,
+      "source_url": "https://www.fantasypros.com/nfl/players/jacory-croskeymerritt.php"
+    },
+    {
+      "rank": 116,
+      "player": "KC Concepcion",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 12,
+      "vs_adp": 20,
+      "source_url": "https://www.fantasypros.com/nfl/players/kevin-concepcion.php"
+    },
+    {
+      "rank": 117,
+      "player": "Jayden Reed",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 0,
+      "vs_adp": 8,
+      "source_url": "https://www.fantasypros.com/nfl/players/jayden-reed.php"
+    },
+    {
+      "rank": 118,
+      "player": "Travis Kelce",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "TE",
+      "vs_ecr": 0,
+      "vs_adp": -22,
+      "source_url": "https://www.fantasypros.com/nfl/players/travis-kelce.php"
+    },
+    {
+      "rank": 119,
+      "player": "Isaiah Likely",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "TE",
+      "vs_ecr": 8,
+      "vs_adp": -14,
+      "source_url": "https://www.fantasypros.com/nfl/players/isaiah-likely.php"
+    },
+    {
+      "rank": 120,
+      "player": "RJ Harvey",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": -8,
+      "vs_adp": -22,
+      "source_url": "https://www.fantasypros.com/nfl/players/rj-harvey.php"
+    },
+    {
+      "rank": 121,
+      "player": "Kenny Gainwell",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": -2,
+      "vs_adp": -2,
+      "source_url": "https://www.fantasypros.com/nfl/players/kenneth-gainwell.php"
+    },
+    {
+      "rank": 122,
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "bye_week": 5,
+      "position": "RB",
+      "vs_ecr": -12,
+      "vs_adp": -19,
+      "source_url": "https://www.fantasypros.com/nfl/players/chuba-hubbard.php"
+    },
+    {
+      "rank": 123,
+      "player": "Wan'Dale Robinson",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "WR",
+      "vs_ecr": -7,
+      "vs_adp": 8,
+      "source_url": "https://www.fantasypros.com/nfl/players/wandale-robinson.php"
+    },
+    {
+      "rank": 124,
+      "player": "Romeo Doubs",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 13,
+      "vs_adp": 19,
+      "source_url": "https://www.fantasypros.com/nfl/players/romeo-doubs.php"
+    },
+    {
+      "rank": 125,
+      "player": "Michael Wilson",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "WR",
+      "vs_ecr": -20,
+      "vs_adp": -15,
+      "source_url": "https://www.fantasypros.com/nfl/players/michael-wilson.php"
+    },
+    {
+      "rank": 126,
+      "player": "Blake Corum",
+      "team": "LAR",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -19,
+      "vs_adp": -13,
+      "source_url": "https://www.fantasypros.com/nfl/players/blake-corum.php"
+    },
+    {
+      "rank": 127,
+      "player": "Woody Marks",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": 15,
+      "vs_adp": 21,
+      "source_url": "https://www.fantasypros.com/nfl/players/woody-marks.php"
+    },
+    {
+      "rank": 128,
+      "player": "Rachaad White",
+      "team": "WAS",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": -3,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/rachaad-white.php"
+    },
+    {
+      "rank": 129,
+      "player": "Tua Tagovailoa",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": 65,
+      "vs_adp": 20,
+      "source_url": "https://www.fantasypros.com/nfl/players/tua-tagovailoa.php"
+    },
+    {
+      "rank": 130,
+      "player": "Fernando Mendoza",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "QB",
+      "vs_ecr": 40,
+      "vs_adp": -24,
+      "source_url": "https://www.fantasypros.com/nfl/players/fernando-mendoza.php"
+    },
+    {
+      "rank": 131,
+      "player": "Deshaun Watson",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": 96,
+      "vs_adp": 32,
+      "source_url": "https://www.fantasypros.com/nfl/players/deshaun-watson.php"
+    },
+    {
+      "rank": 132,
+      "player": "Dallas Goedert",
+      "team": "PHI",
+      "bye_week": 10,
+      "position": "TE",
+      "vs_ecr": -3,
+      "vs_adp": -18,
+      "source_url": "https://www.fantasypros.com/nfl/players/dallas-goedert.php"
+    },
+    {
+      "rank": 133,
+      "player": "Juwan Johnson",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "TE",
+      "vs_ecr": 6,
+      "vs_adp": 4,
+      "source_url": "https://www.fantasypros.com/nfl/players/juwan-johnson.php"
+    },
+    {
+      "rank": 134,
+      "player": "Sam LaPorta",
+      "team": "DET",
+      "bye_week": 6,
+      "position": "TE",
+      "vs_ecr": -37,
+      "vs_adp": -58,
+      "source_url": "https://www.fantasypros.com/nfl/players/sam-laporta.php"
+    },
+    {
+      "rank": 135,
+      "player": "Mike Washington Jr.",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": 16,
+      "vs_adp": 27,
+      "source_url": "https://www.fantasypros.com/nfl/players/mike-washington-jr.php"
+    },
+    {
+      "rank": 136,
+      "player": "Aaron Jones Sr.",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": -6,
+      "vs_adp": -4,
+      "source_url": "https://www.fantasypros.com/nfl/players/aaron-jones.php"
+    },
+    {
+      "rank": 137,
+      "player": "Tyjae Spears",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "RB",
+      "vs_ecr": 9,
+      "vs_adp": 23,
+      "source_url": "https://www.fantasypros.com/nfl/players/tyjae-spears.php"
+    },
+    {
+      "rank": 138,
+      "player": "Deebo Samuel Sr.",
+      "team": "SF",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": 6,
+      "vs_adp": 13,
+      "source_url": "https://www.fantasypros.com/nfl/players/deebo-samuel.php"
+    },
+    {
+      "rank": 139,
+      "player": "Xavier Worthy",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": 0,
+      "source_url": "https://www.fantasypros.com/nfl/players/xavier-worthy.php"
+    },
+    {
+      "rank": 140,
+      "player": "Josh Downs",
+      "team": "IND",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": -29,
+      "vs_adp": -13,
+      "source_url": "https://www.fantasypros.com/nfl/players/josh-downs.php"
+    },
+    {
+      "rank": 141,
+      "player": "Caleb Douglas",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": 92,
+      "vs_adp": 62,
+      "source_url": "https://www.fantasypros.com/nfl/players/caleb-douglas.php"
+    },
+    {
+      "rank": 142,
+      "player": "Rashid Shaheed",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 5,
+      "vs_adp": 15,
+      "source_url": "https://www.fantasypros.com/nfl/players/rashid-shaheed.php"
+    },
+    {
+      "rank": 143,
+      "player": "Matthew Golden",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -9,
+      "vs_adp": -5,
+      "source_url": "https://www.fantasypros.com/nfl/players/matthew-golden.php"
+    },
+    {
+      "rank": 144,
+      "player": "Jordyn Tyson",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": 4,
+      "vs_adp": -35,
+      "source_url": "https://www.fantasypros.com/nfl/players/jordyn-tyson.php"
+    },
+    {
+      "rank": 145,
+      "player": "Jake Ferguson",
+      "team": "DAL",
+      "bye_week": 14,
+      "position": "TE",
+      "vs_ecr": -12,
+      "vs_adp": -38,
+      "source_url": "https://www.fantasypros.com/nfl/players/jake-ferguson.php"
+    },
+    {
+      "rank": 146,
+      "player": "Dalton Kincaid",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "TE",
+      "vs_ecr": -25,
+      "vs_adp": -44,
+      "source_url": "https://www.fantasypros.com/nfl/players/dalton-kincaid.php"
+    },
+    {
+      "rank": 147,
+      "player": "Mark Andrews",
+      "team": "BAL",
+      "bye_week": 13,
+      "position": "TE",
+      "vs_ecr": -11,
+      "vs_adp": -31,
+      "source_url": "https://www.fantasypros.com/nfl/players/mark-andrews.php"
+    },
+    {
+      "rank": 148,
+      "player": "Chris Rodriguez Jr.",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": -13,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/chris-rodriguez-jr.php"
+    },
+    {
+      "rank": 149,
+      "player": "Kyle Monangai",
+      "team": "CHI",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": -25,
+      "vs_adp": -28,
+      "source_url": "https://www.fantasypros.com/nfl/players/kyle-monangai.php"
+    },
+    {
+      "rank": 150,
+      "player": "Braelon Allen",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": 10,
+      "vs_adp": 35,
+      "source_url": "https://www.fantasypros.com/nfl/players/braelon-allen.php"
+    },
+    {
+      "rank": 151,
+      "player": "Brian Robinson Jr.",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": 17,
+      "vs_adp": 13,
+      "source_url": "https://www.fantasypros.com/nfl/players/brian-robinson-jr.php"
+    },
+    {
+      "rank": 152,
+      "player": "Isiah Pacheco",
+      "team": "DET",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": 35,
+      "vs_adp": 16,
+      "source_url": "https://www.fantasypros.com/nfl/players/isiah-pacheco.php"
+    },
+    {
+      "rank": 153,
+      "player": "Khalil Shakir",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": -10,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/khalil-shakir.php"
+    },
+    {
+      "rank": 154,
+      "player": "Tre Tucker",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 5,
+      "vs_adp": 24,
+      "source_url": "https://www.fantasypros.com/nfl/players/tre-tucker.php"
+    },
+    {
+      "rank": 155,
+      "player": "Keaton Mitchell",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": -5,
+      "vs_adp": 3,
+      "source_url": "https://www.fantasypros.com/nfl/players/keaton-mitchell.php"
+    },
+    {
+      "rank": 156,
+      "player": "Tank Bigsby",
+      "team": "PHI",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": -3,
+      "vs_adp": 16,
+      "source_url": "https://www.fantasypros.com/nfl/players/tank-bigsby.php"
+    },
+    {
+      "rank": 157,
+      "player": "Malik Davis",
+      "team": "DAL",
+      "bye_week": 14,
+      "position": "RB",
+      "vs_ecr": 41,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/malik-davis.php"
+    },
+    {
+      "rank": 158,
+      "player": "De'Zhaun Stribling",
+      "team": "SF",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": -27,
+      "vs_adp": -3,
+      "source_url": "https://www.fantasypros.com/nfl/players/dezhaun-stribling.php"
+    },
+    {
+      "rank": 159,
+      "player": "Dontayvion Wicks",
+      "team": "PHI",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": 10,
+      "vs_adp": 36,
+      "source_url": "https://www.fantasypros.com/nfl/players/dontayvion-wicks.php"
+    },
+    {
+      "rank": 160,
+      "player": "Jakobi Meyers",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": -34,
+      "vs_adp": -26,
+      "source_url": "https://www.fantasypros.com/nfl/players/jakobi-meyers.php"
+    },
+    {
+      "rank": 161,
+      "player": "Malachi Fields",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": 47,
+      "vs_adp": 52,
+      "source_url": "https://www.fantasypros.com/nfl/players/malachi-fields.php"
+    },
+    {
+      "rank": 162,
+      "player": "Adonai Mitchell",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": 31,
+      "source_url": "https://www.fantasypros.com/nfl/players/adonai-mitchell.php"
+    },
+    {
+      "rank": 163,
+      "player": "Rashod Bateman",
+      "team": "BAL",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 30,
+      "vs_adp": 71,
+      "source_url": "https://www.fantasypros.com/nfl/players/rashod-bateman.php"
+    },
+    {
+      "rank": 164,
+      "player": "Jonah Coleman",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "RB",
+      "vs_ecr": -19,
+      "vs_adp": -5,
+      "source_url": "https://www.fantasypros.com/nfl/players/jonah-coleman.php"
+    },
+    {
+      "rank": 165,
+      "player": "Samaje Perine",
+      "team": "CIN",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": 56,
+      "vs_adp": 74,
+      "source_url": "https://www.fantasypros.com/nfl/players/samaje-perine.php"
+    },
+    {
+      "rank": 166,
+      "player": "Kaelon Black",
+      "team": "SF",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": 36,
+      "vs_adp": 22,
+      "source_url": "https://www.fantasypros.com/nfl/players/kaelon-black.php"
+    },
+    {
+      "rank": 167,
+      "player": "Ray Davis",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": 6,
+      "vs_adp": 35,
+      "source_url": "https://www.fantasypros.com/nfl/players/ray-davis.php"
+    },
+    {
+      "rank": 168,
+      "player": "Tyrone Tracy Jr.",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": -4,
+      "vs_adp": -16,
+      "source_url": "https://www.fantasypros.com/nfl/players/tyrone-tracy-jr.php"
+    },
+    {
+      "rank": 169,
+      "player": "Keenan Allen",
+      "team": "IND",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 15,
+      "vs_adp": 25,
+      "source_url": "https://www.fantasypros.com/nfl/players/keenan-allen.php"
+    },
+    {
+      "rank": 170,
+      "player": "Jalen Nailor",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 11,
+      "vs_adp": -1,
+      "source_url": "https://www.fantasypros.com/nfl/players/jalen-nailor.php"
+    },
+    {
+      "rank": 171,
+      "player": "Jalen McMillan",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -4,
+      "vs_adp": 11,
+      "source_url": "https://www.fantasypros.com/nfl/players/jalen-mcmillan.php"
+    },
+    {
+      "rank": 172,
+      "player": "Ryan Flournoy",
+      "team": "DAL",
+      "bye_week": 14,
+      "position": "WR",
+      "vs_ecr": 3,
+      "vs_adp": 29,
+      "source_url": "https://www.fantasypros.com/nfl/players/ryan-flournoy.php"
+    },
+    {
+      "rank": 173,
+      "player": "Denzel Boston",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -15,
+      "vs_adp": -6,
+      "source_url": "https://www.fantasypros.com/nfl/players/denzel-boston.php"
+    },
+    {
+      "rank": 174,
+      "player": "Dalton Schultz",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "TE",
+      "vs_ecr": -17,
+      "vs_adp": -18,
+      "source_url": "https://www.fantasypros.com/nfl/players/dalton-schultz.php"
+    },
+    {
+      "rank": 175,
+      "player": "Chig Okonkwo",
+      "team": "WAS",
+      "bye_week": 7,
+      "position": "TE",
+      "vs_ecr": -20,
+      "vs_adp": -31,
+      "source_url": "https://www.fantasypros.com/nfl/players/chigoziem-okonkwo.php"
+    },
+    {
+      "rank": 176,
+      "player": "Hunter Henry",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": -22,
+      "vs_adp": -41,
+      "source_url": "https://www.fantasypros.com/nfl/players/hunter-henry.php"
+    },
+    {
+      "rank": 177,
+      "player": "T.J. Hockenson",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "TE",
+      "vs_ecr": 2,
+      "vs_adp": -31,
+      "source_url": "https://www.fantasypros.com/nfl/players/tj-hockenson.php"
+    },
+    {
+      "rank": 178,
+      "player": "Josh Jacobs",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -16,
+      "vs_adp": -129,
+      "source_url": "https://www.fantasypros.com/nfl/players/josh-jacobs.php"
+    },
+    {
+      "rank": 179,
+      "player": "Alvin Kamara",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": -16,
+      "vs_adp": -14,
+      "source_url": "https://www.fantasypros.com/nfl/players/alvin-kamara.php"
+    },
+    {
+      "rank": 180,
+      "player": "Bam Knight",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "RB",
+      "vs_ecr": 119,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/zonovan-bam-knight.php"
+    },
+    {
+      "rank": 181,
+      "player": "Justice Hill",
+      "team": "BAL",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": 34,
+      "vs_adp": 24,
+      "source_url": "https://www.fantasypros.com/nfl/players/justice-hill.php"
+    },
+    {
+      "rank": 182,
+      "player": "Dylan Sampson",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -30,
+      "vs_adp": -9,
+      "source_url": "https://www.fantasypros.com/nfl/players/dylan-sampson.php"
+    },
+    {
+      "rank": 183,
+      "player": "Ty Johnson",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": 55,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/ty-johnson.php"
+    },
+    {
+      "rank": 184,
+      "player": "Najee Harris",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": 26,
+      "vs_adp": 39,
+      "source_url": "https://www.fantasypros.com/nfl/players/najee-harris-rb.php"
+    },
+    {
+      "rank": 185,
+      "player": "Malik Washington",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": -2,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/malik-washington.php"
+    },
+    {
+      "rank": 186,
+      "player": "Ja'Kobi Lane",
+      "team": "BAL",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 19,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/jakobi-lane.php"
+    },
+    {
+      "rank": 187,
+      "player": "Kayshon Boutte",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": -21,
+      "vs_adp": 9,
+      "source_url": "https://www.fantasypros.com/nfl/players/kayshon-boutte.php"
+    },
+    {
+      "rank": 188,
+      "player": "Calvin Ridley",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "WR",
+      "vs_ecr": -3,
+      "vs_adp": 30,
+      "source_url": "https://www.fantasypros.com/nfl/players/calvin-ridley.php"
+    },
+    {
+      "rank": 189,
+      "player": "Jerry Jeudy",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -15,
+      "vs_adp": 2,
+      "source_url": "https://www.fantasypros.com/nfl/players/jerry-jeudy.php"
+    },
+    {
+      "rank": 190,
+      "player": "Kirk Cousins",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "QB",
+      "vs_ecr": 29,
+      "vs_adp": -16,
+      "source_url": "https://www.fantasypros.com/nfl/players/kirk-cousins.php"
+    },
+    {
+      "rank": 191,
+      "player": "Michael Penix Jr.",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": -5,
+      "vs_adp": -21,
+      "source_url": "https://www.fantasypros.com/nfl/players/michael-penix-jr.php"
+    },
+    {
+      "rank": 192,
+      "player": "Shedeur Sanders",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "QB",
+      "vs_ecr": 38,
+      "vs_adp": -16,
+      "source_url": "https://www.fantasypros.com/nfl/players/shedeur-sanders.php"
+    },
+    {
+      "rank": 193,
+      "player": "Terrance Ferguson",
+      "team": "LAR",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": -22,
+      "vs_adp": -22,
+      "source_url": "https://www.fantasypros.com/nfl/players/terrance-ferguson.php"
+    },
+    {
+      "rank": 194,
+      "player": "Brenton Strange",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "TE",
+      "vs_ecr": -38,
+      "vs_adp": -54,
+      "source_url": "https://www.fantasypros.com/nfl/players/brenton-strange.php"
+    },
+    {
+      "rank": 195,
+      "player": "Greg Dulcich",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "TE",
+      "vs_ecr": 42,
+      "vs_adp": -15,
+      "source_url": "https://www.fantasypros.com/nfl/players/greg-dulcich.php"
+    },
+    {
+      "rank": 196,
+      "player": "Cade Otton",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "TE",
+      "vs_ecr": 0,
+      "vs_adp": -15,
+      "source_url": "https://www.fantasypros.com/nfl/players/cade-otton.php"
+    },
+    {
+      "rank": 197,
+      "player": "Pat Freiermuth",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "TE",
+      "vs_ecr": -5,
+      "vs_adp": -13,
+      "source_url": "https://www.fantasypros.com/nfl/players/pat-freiermuth.php"
+    },
+    {
+      "rank": 198,
+      "player": "Kendre Miller",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "RB",
+      "vs_ecr": 46,
+      "vs_adp": 64,
+      "source_url": "https://www.fantasypros.com/nfl/players/kendre-miller.php"
+    },
+    {
+      "rank": 199,
+      "player": "Nicholas Singleton",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "RB",
+      "vs_ecr": -2,
+      "vs_adp": -1,
+      "source_url": "https://www.fantasypros.com/nfl/players/nick-singleton.php"
+    },
+    {
+      "rank": 200,
+      "player": "Emmett Johnson",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "RB",
+      "vs_ecr": -35,
+      "vs_adp": -14,
+      "source_url": "https://www.fantasypros.com/nfl/players/emmett-johnson.php"
+    },
+    {
+      "rank": 201,
+      "player": "Zach Charbonnet",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -52,
+      "vs_adp": -51,
+      "source_url": "https://www.fantasypros.com/nfl/players/zach-charbonnet.php"
+    },
+    {
+      "rank": 202,
+      "player": "Jauan Jennings",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": -24,
+      "vs_adp": -19,
+      "source_url": "https://www.fantasypros.com/nfl/players/jauan-jennings.php"
+    },
+    {
+      "rank": 203,
+      "player": "Omar Cooper Jr.",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": -23,
+      "vs_adp": -26,
+      "source_url": "https://www.fantasypros.com/nfl/players/omar-cooper-jr.php"
+    },
+    {
+      "rank": 204,
+      "player": "Isaac TeSlaa",
+      "team": "DET",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": -3,
+      "vs_adp": 6,
+      "source_url": "https://www.fantasypros.com/nfl/players/isaac-teslaa.php"
+    },
+    {
+      "rank": 205,
+      "player": "Jahan Dotson",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 83,
+      "vs_adp": 63,
+      "source_url": "https://www.fantasypros.com/nfl/players/jahan-dotson.php"
+    },
+    {
+      "rank": 206,
+      "player": "Tank Dell",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": 19,
+      "vs_adp": -16,
+      "source_url": "https://www.fantasypros.com/nfl/players/nathaniel-dell.php"
+    },
+    {
+      "rank": 207,
+      "player": "Cooper Kupp",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": 9,
+      "source_url": "https://www.fantasypros.com/nfl/players/cooper-kupp.php"
+    },
+    {
+      "rank": 208,
+      "player": "Devaughn Vele",
+      "team": "NO",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": 12,
+      "vs_adp": 22,
+      "source_url": "https://www.fantasypros.com/nfl/players/devaughn-vele.php"
+    },
+    {
+      "rank": 209,
+      "player": "Chris Bell",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": -10,
+      "vs_adp": 11,
+      "source_url": "https://www.fantasypros.com/nfl/players/chris-bell.php"
+    },
+    {
+      "rank": 210,
+      "player": "Pat Bryant",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -34,
+      "vs_adp": 9,
+      "source_url": "https://www.fantasypros.com/nfl/players/pat-bryant.php"
+    },
+    {
+      "rank": 211,
+      "player": "Tre' Harris",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": -39,
+      "vs_adp": -11,
+      "source_url": "https://www.fantasypros.com/nfl/players/tre-harris.php"
+    },
+    {
+      "rank": 212,
+      "player": "Tyquan Thornton",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "WR",
+      "vs_ecr": 30,
+      "vs_adp": 60,
+      "source_url": "https://www.fantasypros.com/nfl/players/tyquan-thornton.php"
+    },
+    {
+      "rank": 213,
+      "player": "Andrei Iosivas",
+      "team": "CIN",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": 68,
+      "vs_adp": 58,
+      "source_url": "https://www.fantasypros.com/nfl/players/andrei-iosivas.php"
+    },
+    {
+      "rank": 214,
+      "player": "Jalen Tolbert",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "WR",
+      "vs_ecr": 79,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/jalen-tolbert.php"
+    },
+    {
+      "rank": 215,
+      "player": "Keon Coleman",
+      "team": "BUF",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": 13,
+      "vs_adp": 37,
+      "source_url": "https://www.fantasypros.com/nfl/players/keon-coleman.php"
+    },
+    {
+      "rank": 216,
+      "player": "DeMario Douglas",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 66,
+      "vs_adp": 62,
+      "source_url": "https://www.fantasypros.com/nfl/players/demario-douglas.php"
+    },
+    {
+      "rank": 217,
+      "player": "Xavier Legette",
+      "team": "CAR",
+      "bye_week": 5,
+      "position": "WR",
+      "vs_ecr": 31,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/xavier-legette.php"
+    },
+    {
+      "rank": 218,
+      "player": "Ted Hurst III",
+      "team": "TB",
+      "bye_week": 10,
+      "position": "WR",
+      "vs_ecr": -1,
+      "vs_adp": 14,
+      "source_url": "https://www.fantasypros.com/nfl/players/ted-hurst.php"
+    },
+    {
+      "rank": 219,
+      "player": "Treylon Burks",
+      "team": "WAS",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": 98,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/treylon-burks.php"
+    },
+    {
+      "rank": 220,
+      "player": "Germie Bernard",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "WR",
+      "vs_ecr": -4,
+      "vs_adp": -3,
+      "source_url": "https://www.fantasypros.com/nfl/players/germie-bernard.php"
+    },
+    {
+      "rank": 221,
+      "player": "Evan Engram",
+      "team": "DEN",
+      "bye_week": 10,
+      "position": "TE",
+      "vs_ecr": -8,
+      "vs_adp": -22,
+      "source_url": "https://www.fantasypros.com/nfl/players/evan-engram.php"
+    },
+    {
+      "rank": 222,
+      "player": "Mason Taylor",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "TE",
+      "vs_ecr": 28,
+      "vs_adp": 9,
+      "source_url": "https://www.fantasypros.com/nfl/players/mason-taylor.php"
+    },
+    {
+      "rank": 223,
+      "player": "Oronde Gadsden II",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "TE",
+      "vs_ecr": -34,
+      "vs_adp": -82,
+      "source_url": "https://www.fantasypros.com/nfl/players/oronde-gadsden-ii.php"
+    },
+    {
+      "rank": 224,
+      "player": "George Holani",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -15,
+      "vs_adp": 13,
+      "source_url": "https://www.fantasypros.com/nfl/players/george-holani.php"
+    },
+    {
+      "rank": 225,
+      "player": "Chris Brooks",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": -3,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/christopher-brooks.php"
+    },
+    {
+      "rank": 226,
+      "player": "Demond Claiborne",
+      "team": "MIN",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": -2,
+      "vs_adp": -1,
+      "source_url": "https://www.fantasypros.com/nfl/players/demond-claiborne.php"
+    },
+    {
+      "rank": 227,
+      "player": "Kimani Vidal",
+      "team": "LAC",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": -36,
+      "vs_adp": -20,
+      "source_url": "https://www.fantasypros.com/nfl/players/kimani-vidal.php"
+    },
+    {
+      "rank": 228,
+      "player": "Brashard Smith",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "RB",
+      "vs_ecr": 25,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/brashard-smith.php"
+    },
+    {
+      "rank": 229,
+      "player": "Jaylen Wright",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": -25,
+      "vs_adp": 15,
+      "source_url": "https://www.fantasypros.com/nfl/players/jaylen-wright.php"
+    },
+    {
+      "rank": 230,
+      "player": "LeQuint Allen Jr.",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "RB",
+      "vs_ecr": 11,
+      "vs_adp": 47,
+      "source_url": "https://www.fantasypros.com/nfl/players/lequint-allen-jr.php"
+    },
+    {
+      "rank": 231,
+      "player": "Kaleb Johnson",
+      "team": "GB",
+      "bye_week": 11,
+      "position": "RB",
+      "vs_ecr": 0,
+      "vs_adp": 19,
+      "source_url": "https://www.fantasypros.com/nfl/players/kaleb-johnson-rb.php"
+    },
+    {
+      "rank": 232,
+      "player": "Ollie Gordon II",
+      "team": "MIA",
+      "bye_week": 6,
+      "position": "RB",
+      "vs_ecr": 3,
+      "vs_adp": 50,
+      "source_url": "https://www.fantasypros.com/nfl/players/ollie-gordon.php"
+    },
+    {
+      "rank": 233,
+      "player": "Isaiah Davis",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "RB",
+      "vs_ecr": 3,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/isaiah-davis.php"
+    },
+    {
+      "rank": 234,
+      "player": "Zachariah Branch",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": -27,
+      "vs_adp": -28,
+      "source_url": "https://www.fantasypros.com/nfl/players/zachariah-branch.php"
+    },
+    {
+      "rank": 235,
+      "player": "Cyrus Allen",
+      "team": "KC",
+      "bye_week": 5,
+      "position": "WR",
+      "vs_ecr": 19,
+      "vs_adp": -31,
+      "source_url": "https://www.fantasypros.com/nfl/players/cyrus-allen.php"
+    },
+    {
+      "rank": 236,
+      "player": "Malik Benson",
+      "team": "LV",
+      "bye_week": 13,
+      "position": "WR",
+      "vs_ecr": 83,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/malik-benson.php"
+    },
+    {
+      "rank": 237,
+      "player": "Darnell Mooney",
+      "team": "NYG",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": -26,
+      "vs_adp": 3,
+      "source_url": "https://www.fantasypros.com/nfl/players/darnell-mooney.php"
+    },
+    {
+      "rank": 238,
+      "player": "AJ Barner",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": -61,
+      "vs_adp": -77,
+      "source_url": "https://www.fantasypros.com/nfl/players/aj-barner.php"
+    },
+    {
+      "rank": 239,
+      "player": "Gunnar Helm",
+      "team": "TEN",
+      "bye_week": 9,
+      "position": "TE",
+      "vs_ecr": -49,
+      "vs_adp": -60,
+      "source_url": "https://www.fantasypros.com/nfl/players/gunnar-helm.php"
+    },
+    {
+      "rank": 240,
+      "player": "Kendrick Bourne",
+      "team": "ARI",
+      "bye_week": 14,
+      "position": "WR",
+      "vs_ecr": 63,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/kendrick-bourne.php"
+    },
+    {
+      "rank": 241,
+      "player": "Jaylin Noel",
+      "team": "HOU",
+      "bye_week": 8,
+      "position": "WR",
+      "vs_ecr": -53,
+      "vs_adp": 8,
+      "source_url": "https://www.fantasypros.com/nfl/players/jaylin-noel.php"
+    },
+    {
+      "rank": 242,
+      "player": "Isaiah Bond",
+      "team": "CLE",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 25,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/isaiah-bond.php"
+    },
+    {
+      "rank": 243,
+      "player": "Konata Mumpfield",
+      "team": "LAR",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 61,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/konata-mumpfield.php"
+    },
+    {
+      "rank": 244,
+      "player": "Olamide Zaccheaus",
+      "team": "ATL",
+      "bye_week": 11,
+      "position": "WR",
+      "vs_ecr": 65,
+      "vs_adp": null,
+      "source_url": "https://www.fantasypros.com/nfl/players/olamide-zaccheaus.php"
+    },
+    {
+      "rank": 245,
+      "player": "Travis Hunter",
+      "team": "JAC",
+      "bye_week": 7,
+      "position": "WR",
+      "vs_ecr": -50,
+      "vs_adp": -70,
+      "source_url": "https://www.fantasypros.com/nfl/players/travis-hunter.php"
+    },
+    {
+      "rank": 246,
+      "player": "Elijah Arroyo",
+      "team": "SEA",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": 45,
+      "vs_adp": 8,
+      "source_url": "https://www.fantasypros.com/nfl/players/elijah-arroyo.php"
+    },
+    {
+      "rank": 247,
+      "player": "Eli Raridon",
+      "team": "NE",
+      "bye_week": 11,
+      "position": "TE",
+      "vs_ecr": 45,
+      "vs_adp": 12,
+      "source_url": "https://www.fantasypros.com/nfl/players/eli-raridon.php"
+    },
+    {
+      "rank": 248,
+      "player": "Mike Gesicki",
+      "team": "CIN",
+      "bye_week": 6,
+      "position": "TE",
+      "vs_ecr": 17,
+      "vs_adp": -40,
+      "source_url": "https://www.fantasypros.com/nfl/players/mike-gesicki.php"
+    },
+    {
+      "rank": 249,
+      "player": "Darnell Washington",
+      "team": "PIT",
+      "bye_week": 9,
+      "position": "TE",
+      "vs_ecr": 31,
+      "vs_adp": -7,
+      "source_url": "https://www.fantasypros.com/nfl/players/darnell-washington.php"
+    },
+    {
+      "rank": 250,
+      "player": "Kenyon Sadiq",
+      "team": "NYJ",
+      "bye_week": 13,
+      "position": "TE",
+      "vs_ecr": -68,
+      "vs_adp": -96,
+      "source_url": "https://www.fantasypros.com/nfl/players/kenyon-sadiq.php"
+    }
+  ]
+}

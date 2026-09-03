@@ -3,57 +3,77 @@
 import { useMemo, useState } from 'react';
 import styles from '@/app/results/results.module.scss';
 
-const columns = [
+const baseColumns = [
   { key: 'pick', label: 'Overall Pick', sortValue: (p) => p.overallPick || Infinity },
   { key: 'name', label: 'Player', sortValue: (p) => p.name || '' },
   { key: 'status', label: 'Status', sortValue: (p) => p.status || '' },
-  { key: 'rank', label: 'Rank', sortValue: (p) => p.rank ?? Infinity },
-  { key: 'adp', label: 'ADP', sortValue: (p) => p.adp || Infinity },
-  { key: 'versusAdp', label: 'Versus ADP', sortValue: (p) => p.versusAdp ?? Infinity },
   { key: 'fantasyPoints', label: 'FPts', sortValue: (p) => p.fantasyPoints || 0 },
   { key: 'fpPerGame', label: 'FP / G', sortValue: (p) => p.fpPerGame || 0 },
   { key: 'position', label: 'Pos', sortValue: (p) => p.position || '' },
   { key: 'team', label: 'Team', sortValue: (p) => p.team || '' },
 ];
 
-export default function DraftableTable({ players, draftPicks, keptPlayerCount = 0 }) {
+function VersusAdpCell({ value }) {
+  return (
+    <td
+      className={
+        value > 0
+          ? styles['results__versus-adp--positive']
+          : value < 0
+            ? styles['results__versus-adp--negative']
+            : undefined
+      }
+    >
+      {value === undefined ? '-' : `${value > 0 ? '+' : ''}${value}`}
+    </td>
+  );
+}
+
+export default function DraftableTable({
+  players,
+  draftPicks,
+  keptPlayerCount = 0,
+  usesSuperflexRankings = false,
+}) {
   const [sortKey, setSortKey] = useState('adp');
   const [sortDirection, setSortDirection] = useState('asc');
-
-  const adpOrderedPlayers = useMemo(() => {
-    return [...players].sort((a, b) => (a.adp || Infinity) - (b.adp || Infinity));
-  }, [players]);
+  const columns = useMemo(() => {
+    const rankingColumns = [
+      { key: 'rank', label: 'Rank', sortValue: (p) => p.rank ?? Infinity },
+      { key: 'adp', label: 'ADP', sortValue: (p) => p.adp || Infinity },
+      { key: 'versusAdp', label: 'Versus ADP', sortValue: (p) => p.versusAdp ?? Infinity },
+      ...(usesSuperflexRankings ? [
+        { key: 'superflexRank', label: 'SuperFlex Rank', sortValue: (p) => p.superflexRank ?? Infinity },
+        { key: 'superflexVsAdp', label: 'VS_ADP', sortValue: (p) => p.superflexVsAdp ?? Infinity },
+      ] : []),
+    ];
+    return [...baseColumns.slice(0, 3), ...rankingColumns, ...baseColumns.slice(3)];
+  }, [usesSuperflexRankings]);
 
   const draftPickSet = useMemo(() => {
     return new Set(draftPicks.map((p) => p.overallPick));
   }, [draftPicks]);
 
-  const playersWithDraftPick = useMemo(() => {
-    const rankMap = new Map();
-    adpOrderedPlayers.forEach((player, index) => {
-      rankMap.set(player.name, index + 1);
-    });
-
-    return players.map((player) => {
-      const rank = rankMap.get(player.name);
-      return {
-        ...player,
-        draftPick: draftPickSet.has(rank) ? rank : undefined,
-        overallPick: draftPickSet.has(rank) ? rank + keptPlayerCount : undefined,
-      };
-    });
-  }, [adpOrderedPlayers, draftPickSet, keptPlayerCount, players]);
-
   const sortedPlayers = useMemo(() => {
     const column = columns.find((col) => col.key === sortKey) || columns[0];
-    return [...playersWithDraftPick].sort((a, b) => {
+    return [...players].sort((a, b) => {
       const aValue = column.sortValue(a);
       const bValue = column.sortValue(b);
       if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
       if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
       return 0;
     });
-  }, [playersWithDraftPick, sortKey, sortDirection]);
+  }, [players, sortKey, sortDirection]);
+
+  const displayedPlayers = useMemo(() => sortedPlayers.map((player, index) => {
+    const draftPosition = index + 1;
+    const isDraftPick = draftPickSet.has(draftPosition);
+    return {
+      ...player,
+      draftPick: isDraftPick ? draftPosition : undefined,
+      overallPick: isDraftPick ? draftPosition + keptPlayerCount : undefined,
+    };
+  }), [draftPickSet, keptPlayerCount, sortedPlayers]);
 
   const toggleSort = (key) => {
     if (key === sortKey) {
@@ -84,9 +104,9 @@ export default function DraftableTable({ players, draftPicks, keptPlayerCount = 
           </tr>
         </thead>
         <tbody>
-          {sortedPlayers.map((player) => (
+          {displayedPlayers.map((player) => (
             <tr
-              key={player.name}
+              key={player.id || player.name}
               className={player.draftPick ? styles['results__pick-highlight'] : ''}
             >
               <td>
@@ -98,19 +118,13 @@ export default function DraftableTable({ players, draftPicks, keptPlayerCount = 
               <td>{player.status || 'TBD'}</td>
               <td>{player.rank ?? '-'}</td>
               <td>{player.adp || '-'}</td>
-              <td
-                className={
-                  player.versusAdp > 0
-                    ? styles['results__versus-adp--positive']
-                    : player.versusAdp < 0
-                      ? styles['results__versus-adp--negative']
-                      : undefined
-                }
-              >
-                {player.versusAdp === undefined
-                  ? '-'
-                  : `${player.versusAdp > 0 ? '+' : ''}${player.versusAdp}`}
-              </td>
+              <VersusAdpCell value={player.versusAdp} />
+              {usesSuperflexRankings ? (
+                <>
+                  <td>{player.superflexRank ?? '-'}</td>
+                  <VersusAdpCell value={player.superflexVsAdp} />
+                </>
+              ) : null}
               <td>{player.fantasyPoints?.toFixed?.(2) ?? player.fantasyPoints}</td>
               <td>{player.fpPerGame?.toFixed?.(2) ?? player.fpPerGame}</td>
               <td>{player.position || '-'}</td>

@@ -4,6 +4,7 @@ import {
   DRAFT_PREP_LEAGUES,
 } from '@/app/draft-prep/leagues';
 import playerRankings from '@/data/2026-player-rankings.json';
+import superflexRankings from '@/data/superflex_rankings.json';
 import styles from '@/app/results/results.module.scss';
 import fs from 'fs/promises';
 import path from 'path';
@@ -120,29 +121,57 @@ export default async function DraftPrepPage({ searchParams }) {
     );
   }
 
-  // Build a list of players from the 2025 ADP file, using ADP as source of truth
-  const csvPath = path.join(process.cwd(), league.dataSources.adp);
+  // Use the complete league export as the source of truth and enrich it with ADP.
+  const csvPath = path.join(process.cwd(), league.dataSources.playerData);
   let playersArray = [];
+  let keeperCandidates = [];
   let csvRows = null;
   try {
     const csv = await fs.readFile(csvPath, 'utf8');
     const rows = parseCSV(csv);
     csvRows = rows;
+    const adpCsv = await fs.readFile(path.join(process.cwd(), league.dataSources.adp), 'utf8');
+    const adpRows = parseCSV(adpCsv);
+    keeperCandidates = adpRows.map((row) => ({
+      id: (row.ID || row.id || '').trim(),
+      name: (row.Player || row.player || row.player_name || '').trim(),
+      fantasyPoints: Number.parseFloat(row.FPts || row.FPTS || row.fantasy_points) || 0,
+      fpPerGame: Number.parseFloat(row['FP/G'] || row.fpPerGame) || 0,
+      adp: Number.parseFloat(row.ADP || row.adp || row.overall_rank) || 0,
+      status: (row.Status || row.status || row.roster_status || '').trim(),
+      position: row.Position || row.position || null,
+      team: row.Team || row.team || null,
+    })).filter((player) => player.name);
+    const adpById = new Map();
+    const adpByName = new Map();
+    for (const row of adpRows) {
+      const id = (row.ID || row.id || '').trim();
+      const name = (row.Player || row.player || row.player_name || '').trim();
+      const adp = Number.parseFloat(row.ADP || row.adp || row.overall_rank) || 0;
+      if (id && (!adpById.has(id) || adp < (adpById.get(id) || Infinity))) adpById.set(id, adp);
+      const normalizedName = normalizePlayerName(name);
+      if (normalizedName && (!adpByName.has(normalizedName) || adp < (adpByName.get(normalizedName) || Infinity))) {
+        adpByName.set(normalizedName, adp);
+      }
+    }
     const map = new Map();
     for (const r of rows) {
       const name = (r['Player'] || r['player'] || r['player_name'] || '').trim();
+      const id = (r.ID || r.id || '').trim();
       const fpRaw = (r['FPts'] || r['FPTS'] || r['fp'] || r['fantasy_points'] || '').toString();
       const fpPerGameRaw = (r['FP/G'] || r['fp/g'] || r['FPPerGame'] || '').toString();
-      const adpRaw = (r['ADP'] || r['adp'] || r['overall_rank'] || '').toString();
       const status = (r['Status'] || r['status'] || r['roster_status'] || '').trim();
       const fp = parseFloat(fpRaw.replace(/[^0-9.\-]/g, '')) || 0;
       const gamesPlayed = Number.parseFloat(r['games_played']) || 0;
       const fpPerGame = parseFloat(fpPerGameRaw.replace(/[^0-9.\-]/g, '')) || (gamesPlayed ? fp / gamesPlayed : 0);
-      const adp = parseFloat(adpRaw.replace(/[^0-9.\-]/g, '')) || 0;
+      const sourceAdp = Number.parseFloat(r.ADP || r.adp || r.overall_rank) || 0;
+      const adp = sourceAdp || adpById.get(id) || adpByName.get(normalizePlayerName(name)) || 0;
       if (!name) continue;
-      const existing = map.get(name);
-      if (!existing || adp < (existing.adp || Infinity)) {
-        map.set(name, {
+      const playerKey = id || normalizePlayerName(name);
+      const existing = map.get(playerKey);
+      if (!existing) {
+        map.set(playerKey, {
+          id,
           name,
           fantasyPoints: fp,
           fpPerGame,
@@ -154,43 +183,31 @@ export default async function DraftPrepPage({ searchParams }) {
       }
     }
     playersArray = Array.from(map.values()).sort((a, b) => (a.adp || Infinity) - (b.adp || Infinity));
-    // remove DST entries from CSV-derived players
-    playersArray = playersArray.filter((p) => !(p.position && String(p.position).toUpperCase() === 'DST'));
   } catch {
-    // Stay within the selected league if its ADP export is temporarily unavailable.
-    try {
-      const playerCsv = await fs.readFile(
-        path.join(process.cwd(), league.dataSources.playerData),
-        'utf8',
-      );
-      csvRows = parseCSV(playerCsv);
-      playersArray = csvRows
-        .map((row) => ({
-          name: (row.Player || row.player || row.player_name || '').trim(),
-          fantasyPoints: Number.parseFloat(row.FPts || row.FPTS || row.fantasy_points || 0) || 0,
-          fpPerGame: Number.parseFloat(row['FP/G'] || 0) || ((Number.parseFloat(row.fantasy_points) || 0) / (Number.parseFloat(row.games_played) || Infinity)),
-          adp: Number.parseFloat(row.ADP || row.RkOv || row.overall_rank || 0) || 0,
-          status: (row.Status || row.status || row.roster_status || '').trim(),
-          position: row.Position || row.position || null,
-          team: row.Team || row.team || null,
-        }))
-        .filter((player) => player.name && String(player.position).toUpperCase() !== 'DST')
-        .sort((a, b) => (a.adp || Infinity) - (b.adp || Infinity));
-    } catch {
-      playersArray = [];
-      csvRows = null;
-    }
+    playersArray = [];
+    csvRows = null;
   }
 
+  const usesSuperflexRankings = leagueKey === 'schoolsInSession';
   const rankingByName = new Map(
-    playerRankings.map((player) => [normalizePlayerName(player.name), player.rank]),
+    playerRankings.map((player) => [
+      normalizePlayerName(player.name),
+      player,
+    ]),
+  );
+  const superflexRankingByName = new Map(
+    superflexRankings.players.map((player) => [normalizePlayerName(player.player), player]),
   );
   playersArray = playersArray.map((player) => {
-    const rank = rankingByName.get(normalizePlayerName(player.name));
+    const ranking = rankingByName.get(normalizePlayerName(player.name));
+    const superflexRanking = superflexRankingByName.get(normalizePlayerName(player.name));
+    const rank = ranking?.rank;
     return {
       ...player,
       rank,
       versusAdp: rank !== undefined && player.adp ? player.adp - rank : undefined,
+      superflexRank: usesSuperflexRankings ? superflexRanking?.rank : undefined,
+      superflexVsAdp: usesSuperflexRankings ? superflexRanking?.vs_adp : undefined,
     };
   });
 
@@ -220,7 +237,7 @@ export default async function DraftPrepPage({ searchParams }) {
   const hasKeeperSelections = keeperSelections.length > 0;
   const resolvedKeepers = keeperSelections.map((keeper) => ({
     ...keeper,
-    player: resolveKeeper(keeper, playersArray, league.rosterStatusByManager),
+    player: resolveKeeper(keeper, keeperCandidates, league.rosterStatusByManager),
   }));
   let excludedPlayers = new Set(
     resolvedKeepers.filter((keeper) => keeper.player).map((keeper) => normalizePlayerName(keeper.player.name)),
@@ -255,13 +272,9 @@ export default async function DraftPrepPage({ searchParams }) {
   }
 
   // Draftable players: players not currently in any manager's projected top 7
-  let draftablePlayers = playersArray.filter(
+  const draftablePlayers = playersArray.filter(
     (player) => !excludedPlayers.has(normalizePlayerName(player.name)),
-  );
-  const draftPickPositions = [...new Set(draftPicks.map((p) => p.overallPick))];
-  const maxDraftPick = draftPickPositions.length > 0 ? Math.max(...draftPickPositions) : 100;
-  const visibleCount = Math.max(100, maxDraftPick);
-  draftablePlayers = draftablePlayers.slice(0, visibleCount);
+  ).map((player) => hasKeeperSelections ? { ...player, status: 'FA' } : player);
 
   return (
     <main className={styles["results"]}>
@@ -280,6 +293,7 @@ export default async function DraftPrepPage({ searchParams }) {
           players={draftablePlayers}
           draftPicks={draftPicks}
           keptPlayerCount={league.keptPlayerCount}
+          usesSuperflexRankings={usesSuperflexRankings}
         />
       </section>
 
