@@ -282,6 +282,7 @@ export default async function DraftPrepPage({ searchParams }) {
 
       <DraftPrepWorkspace
         key={leagueKey}
+        leagueKey={leagueKey}
         players={draftablePlayers}
         draftPicks={draftPicks}
         keptPlayerCount={league.keptPlayerCount}

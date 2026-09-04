@@ -328,6 +328,13 @@ $best: #1c5793;
   overscroll-behavior-x: contain;
 }
 
+.results__draft-picks-actions {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
 .results__draft-picks-table th {
   min-width: 8rem;
   cursor: default;

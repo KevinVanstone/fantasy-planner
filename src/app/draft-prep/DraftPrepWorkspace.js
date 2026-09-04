@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import DraftableTable from '@/app/draft-prep/DraftableTable';
 import styles from '@/app/results/results.module.scss';
 
@@ -15,10 +15,35 @@ export default function DraftPrepWorkspace({
   draftPicks,
   keptPlayerCount,
   usesSuperflexRankings,
+  leagueKey,
 }) {
   const slotCount = draftPicks.length * PRIORITY_COUNT;
   const [slots, setSlots] = useState(() => Array(slotCount).fill(null));
   const [draggedSlot, setDraggedSlot] = useState(null);
+  const [hasLoadedSavedQueue, setHasLoadedSavedQueue] = useState(false);
+  const storageKey = `fantasy-planner:draft-queue:${leagueKey}`;
+
+  useEffect(() => {
+    const playersByKey = new Map(players.map((player) => [playerKey(player), player]));
+    try {
+      const savedPlayerKeys = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      setSlots(Array.from({ length: slotCount }, (_, index) => {
+        const savedPlayerKey = savedPlayerKeys[index];
+        return savedPlayerKey ? playersByKey.get(savedPlayerKey) || null : null;
+      }));
+    } catch {
+      setSlots(Array(slotCount).fill(null));
+    }
+    setHasLoadedSavedQueue(true);
+  }, [players, slotCount, storageKey]);
+
+  useEffect(() => {
+    if (!hasLoadedSavedQueue) return;
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(slots.map((player) => player ? playerKey(player) : null)),
+    );
+  }, [hasLoadedSavedQueue, slots, storageKey]);
 
   const queuedPlayerKeys = useMemo(
     () => new Set(slots.filter(Boolean).map(playerKey)),
@@ -60,7 +85,17 @@ export default function DraftPrepWorkspace({
             <p className={styles['results__eyebrow']}>Draft Picks</p>
             <h2 className={styles['results__section-title']}>Draft pick planner</h2>
           </div>
-          <p className={styles['results__panel-note']}>Drag players between picks and priority rows</p>
+          <div className={styles['results__draft-picks-actions']}>
+            <p className={styles['results__panel-note']}>Drag players between picks and priority rows</p>
+            <button
+              type="button"
+              className={styles['results__queue-button']}
+              onClick={() => setSlots(Array(slotCount).fill(null))}
+              disabled={!slots.some(Boolean)}
+            >
+              Clear Queue
+            </button>
+          </div>
         </div>
 
         <div className={styles['results__draft-picks-scroll']}>
