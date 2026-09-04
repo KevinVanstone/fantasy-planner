@@ -34,6 +34,8 @@ export default function DraftableTable({
   draftPicks,
   keptPlayerCount = 0,
   usesSuperflexRankings = false,
+  queuedPlayerKeys = new Set(),
+  onQueue,
 }) {
   const [sortKey, setSortKey] = useState('adp');
   const [sortDirection, setSortDirection] = useState('asc');
@@ -114,7 +116,21 @@ export default function DraftableTable({
                   <span className={styles['results__pick-badge']}>#{player.overallPick}</span>
                 ) : null}
               </td>
-              <td>{player.name}</td>
+              <td>
+                <div className={styles['results__player-with-action']}>
+                  <span>{player.name}</span>
+                  {onQueue ? (
+                    <button
+                      type="button"
+                      className={styles['results__queue-button']}
+                      onClick={() => onQueue(player)}
+                      disabled={queuedPlayerKeys.has(player.id || player.name)}
+                    >
+                      {queuedPlayerKeys.has(player.id || player.name) ? 'Queued' : '+ Queue'}
+                    </button>
+                  ) : null}
+                </div>
+              </td>
               <td>{player.status || 'TBD'}</td>
               <td>{player.rank ?? '-'}</td>
               <td>{player.adp || '-'}</td>

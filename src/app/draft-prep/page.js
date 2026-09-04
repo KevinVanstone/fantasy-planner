@@ -1,4 +1,4 @@
-import DraftableTable from '@/app/draft-prep/DraftableTable';
+import DraftPrepWorkspace from '@/app/draft-prep/DraftPrepWorkspace';
 import {
   DEFAULT_DRAFT_PREP_LEAGUE,
   DRAFT_PREP_LEAGUES,
@@ -280,22 +280,13 @@ export default async function DraftPrepPage({ searchParams }) {
     <main className={styles["results"]}>
       {leagueSelector}
 
-      <section className={styles["results__panel"]}>
-        <div className={styles["results__panel-heading"]}>
-          <div>
-            <p className={styles["results__eyebrow"]}>Free Agents</p>
-            <h2 className={styles["results__section-title"]}>Free Agents — sorted by 2026 ADP</h2>
-          </div>
-          <p className={styles["results__panel-note"]}>Sortable by player, status, preferred rank, ADP, versus ADP, total FPts, and FP / G</p>
-        </div>
-
-        <DraftableTable
-          players={draftablePlayers}
-          draftPicks={draftPicks}
-          keptPlayerCount={league.keptPlayerCount}
-          usesSuperflexRankings={usesSuperflexRankings}
-        />
-      </section>
+      <DraftPrepWorkspace
+        key={leagueKey}
+        players={draftablePlayers}
+        draftPicks={draftPicks}
+        keptPlayerCount={league.keptPlayerCount}
+        usesSuperflexRankings={usesSuperflexRankings}
+      />
 
       <section className={styles["results__panel"]}>
         <div className={styles["results__panel-heading"]}>
