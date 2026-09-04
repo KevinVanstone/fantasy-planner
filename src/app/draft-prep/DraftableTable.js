@@ -35,7 +35,9 @@ export default function DraftableTable({
   keptPlayerCount = 0,
   usesSuperflexRankings = false,
   queuedPlayerKeys = new Set(),
+  draftedPlayerKeys = new Set(),
   onQueue,
+  onToggleDrafted,
 }) {
   const [sortKey, setSortKey] = useState('adp');
   const [sortDirection, setSortDirection] = useState('asc');
@@ -118,15 +120,32 @@ export default function DraftableTable({
               </td>
               <td>
                 <div className={styles['results__player-with-action']}>
-                  <span>{player.name}</span>
+                  <div className={styles['results__player-name-actions']}>
+                    {onToggleDrafted ? (
+                      <button
+                        type="button"
+                        className={`${styles['results__drafted-button']} ${draftedPlayerKeys.has(player.id || player.name) ? styles['results__drafted-button--active'] : ''}`}
+                        onClick={() => onToggleDrafted(player)}
+                        aria-label={`Mark ${player.name} as ${draftedPlayerKeys.has(player.id || player.name) ? 'available' : 'drafted'}`}
+                        aria-pressed={draftedPlayerKeys.has(player.id || player.name)}
+                      >
+                        ×
+                      </button>
+                    ) : null}
+                    <span className={draftedPlayerKeys.has(player.id || player.name) ? styles['results__player-name--drafted'] : undefined}>
+                      {player.name}
+                    </span>
+                  </div>
                   {onQueue ? (
                     <button
                       type="button"
                       className={styles['results__queue-button']}
                       onClick={() => onQueue(player)}
-                      disabled={queuedPlayerKeys.has(player.id || player.name)}
+                      disabled={queuedPlayerKeys.has(player.id || player.name) || draftedPlayerKeys.has(player.id || player.name)}
                     >
-                      {queuedPlayerKeys.has(player.id || player.name) ? 'Queued' : '+ Queue'}
+                      {draftedPlayerKeys.has(player.id || player.name)
+                        ? 'Drafted'
+                        : queuedPlayerKeys.has(player.id || player.name) ? 'Queued' : '+ Queue'}
                     </button>
                   ) : null}
                 </div>

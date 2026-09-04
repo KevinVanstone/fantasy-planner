@@ -361,6 +361,11 @@ $best: #1c5793;
   cursor: grabbing;
 }
 
+.results__queued-player--drafted span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
 .results__queued-player span {
   display: flex;
   align-items: center;
@@ -389,6 +394,39 @@ $best: #1c5793;
   justify-content: space-between;
   gap: 0.75rem;
   min-width: 13rem;
+}
+
+.results__player-name-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.results__drafted-button {
+  width: 1.45rem;
+  height: 1.45rem;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(174, 187, 199, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #aebbc7;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.results__drafted-button:hover,
+.results__drafted-button--active {
+  border-color: rgba(239, 143, 135, 0.65);
+  background: rgba(239, 143, 135, 0.12);
+  color: #ef8f87;
+}
+
+.results__player-name--drafted {
+  text-decoration: line-through;
+  opacity: 0.5;
 }
 
 .results__queue-button {

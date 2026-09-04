@@ -20,8 +20,10 @@ export default function DraftPrepWorkspace({
   const slotCount = draftPicks.length * PRIORITY_COUNT;
   const [slots, setSlots] = useState(() => Array(slotCount).fill(null));
   const [draggedSlot, setDraggedSlot] = useState(null);
+  const [draftedPlayerKeys, setDraftedPlayerKeys] = useState(() => new Set());
   const [hasLoadedSavedQueue, setHasLoadedSavedQueue] = useState(false);
   const storageKey = `fantasy-planner:draft-queue:${leagueKey}`;
+  const draftedStorageKey = `fantasy-planner:drafted-players:${leagueKey}`;
 
   useEffect(() => {
     const playersByKey = new Map(players.map((player) => [playerKey(player), player]));
@@ -34,8 +36,14 @@ export default function DraftPrepWorkspace({
     } catch {
       setSlots(Array(slotCount).fill(null));
     }
+    try {
+      const savedDraftedPlayerKeys = JSON.parse(localStorage.getItem(draftedStorageKey) || '[]');
+      setDraftedPlayerKeys(new Set(savedDraftedPlayerKeys.filter((key) => playersByKey.has(key))));
+    } catch {
+      setDraftedPlayerKeys(new Set());
+    }
     setHasLoadedSavedQueue(true);
-  }, [players, slotCount, storageKey]);
+  }, [draftedStorageKey, players, slotCount, storageKey]);
 
   useEffect(() => {
     if (!hasLoadedSavedQueue) return;
@@ -44,6 +52,11 @@ export default function DraftPrepWorkspace({
       JSON.stringify(slots.map((player) => player ? playerKey(player) : null)),
     );
   }, [hasLoadedSavedQueue, slots, storageKey]);
+
+  useEffect(() => {
+    if (!hasLoadedSavedQueue) return;
+    localStorage.setItem(draftedStorageKey, JSON.stringify([...draftedPlayerKeys]));
+  }, [draftedPlayerKeys, draftedStorageKey, hasLoadedSavedQueue]);
 
   const queuedPlayerKeys = useMemo(
     () => new Set(slots.filter(Boolean).map(playerKey)),
@@ -75,6 +88,16 @@ export default function DraftPrepWorkspace({
 
   const removePlayer = (slotIndex) => {
     setSlots((current) => current.map((player, index) => (index === slotIndex ? null : player)));
+  };
+
+  const toggleDrafted = (player) => {
+    const key = playerKey(player);
+    setDraftedPlayerKeys((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
   };
 
   return (
@@ -123,7 +146,7 @@ export default function DraftPrepWorkspace({
                       >
                         {player ? (
                           <div
-                            className={styles['results__queued-player']}
+                            className={`${styles['results__queued-player']} ${draftedPlayerKeys.has(playerKey(player)) ? styles['results__queued-player--drafted'] : ''}`}
                             draggable
                             onDragStart={() => setDraggedSlot(slotIndex)}
                             onDragEnd={() => setDraggedSlot(null)}
@@ -159,7 +182,9 @@ export default function DraftPrepWorkspace({
           keptPlayerCount={keptPlayerCount}
           usesSuperflexRankings={usesSuperflexRankings}
           queuedPlayerKeys={queuedPlayerKeys}
+          draftedPlayerKeys={draftedPlayerKeys}
           onQueue={queuePlayer}
+          onToggleDrafted={toggleDrafted}
         />
       </section>
     </>
