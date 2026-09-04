@@ -1,10 +1,10 @@
-$worst: #6f1717;
-$poor: #aa3730;
-$below: #e19b87;
-$average: #f0dfbd;
-$above: #b8d9ae;
-$good: #55945d;
-$best: #155a37;
+$worst: #253247;
+$poor: #30435f;
+$below: #3c5678;
+$average: #4e6f99;
+$above: #477aa8;
+$good: #2f6fab;
+$best: #1c5793;
 
 .results {
   width: min(1440px, calc(100% - 2rem));
@@ -21,7 +21,7 @@ $best: #155a37;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1.6rem;
   background: #17212d;
-  color: #f7f0e6;
+  color: #eef4fb;
   box-shadow: 0 24px 60px rgba(14, 22, 31, 0.22);
 }
 
@@ -32,7 +32,7 @@ $best: #155a37;
   justify-content: space-between;
   gap: 2rem;
   background:
-    linear-gradient(120deg, rgba(21, 90, 55, 0.32), transparent 46%),
+    linear-gradient(120deg, rgba(58, 96, 164, 0.32), transparent 46%),
     #17212d;
 }
 
@@ -45,7 +45,7 @@ $best: #155a37;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1.6rem;
   background: #17212d;
-  color: #f7f0e6;
+  color: #eef4fb;
   box-shadow: 0 24px 60px rgba(14, 22, 31, 0.22);
 }
 
@@ -83,7 +83,7 @@ $best: #155a37;
 
 .results__league-option:hover,
 .results__league-option--active {
-  background: #f7f0e6;
+  background: #edf4ff;
   color: #17212d;
 }
 
@@ -98,7 +98,7 @@ $best: #155a37;
 }
 
 .results__eyebrow {
-  color: #e8a477;
+  color: #83aaff;
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
@@ -155,8 +155,8 @@ $best: #155a37;
   gap: 0.4rem;
   border: 1px solid var(--color-line);
   border-radius: 1.1rem;
-  background: rgba(255, 252, 247, 0.82);
-  box-shadow: 0 12px 30px rgba(30, 40, 54, 0.08);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: 0 12px 30px rgba(2, 8, 18, 0.18);
 }
 
 .results__summary-card span {
@@ -213,7 +213,7 @@ $best: #155a37;
 }
 
 .results__leader-rank {
-  color: #e8a477;
+  color: #83aaff;
   font-family: var(--font-mono), monospace;
   font-size: 0.78rem;
 }
@@ -229,7 +229,7 @@ $best: #155a37;
 }
 
 .results__leader-points {
-  color: #b7d9ae;
+  color: #b9ceff;
   font-family: var(--font-mono), monospace;
 }
 
@@ -256,7 +256,7 @@ $best: #155a37;
 }
 
 .results__keeper-header span {
-  color: #b7d9ae;
+  color: #b9ceff;
   font-family: var(--font-mono), monospace;
   font-size: 0.8rem;
 }
@@ -297,7 +297,7 @@ $best: #155a37;
 
 .results__sortable-table th {
   cursor: pointer;
-  color: #f7f0e6;
+  color: #eef4fb;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78rem;
@@ -363,7 +363,7 @@ $best: #155a37;
 
 .results__queued-player small,
 .results__empty-slot {
-  color: rgba(247, 240, 230, 0.45);
+  color: rgba(238, 244, 251, 0.45);
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
 }
@@ -371,7 +371,7 @@ $best: #155a37;
 .results__queued-player button {
   border: 0;
   background: transparent;
-  color: rgba(247, 240, 230, 0.65);
+  color: rgba(238, 244, 251, 0.65);
   cursor: pointer;
   font-size: 1rem;
 }
@@ -475,17 +475,17 @@ $best: #155a37;
 
 .results__legend-item--below {
   background: $below;
-  color: #351b17;
+  color: #fff;
 }
 
 .results__legend-item--average {
   background: $average;
-  color: #342b1b;
+  color: #fff;
 }
 
 .results__legend-item--above {
   background: $above;
-  color: #173521;
+  color: #fff;
 }
 
 .results__legend-item--good {
@@ -569,7 +569,7 @@ $best: #155a37;
 }
 
 .results__round-cell strong {
-  color: #e8a477;
+  color: #83aaff;
   font-size: 1.35rem;
 }
 
@@ -605,17 +605,17 @@ $best: #155a37;
 
 .results__player--below {
   background: $below;
-  color: #351b17;
+  color: #fff;
 }
 
 .results__player--average {
   background: $average;
-  color: #342b1b;
+  color: #fff;
 }
 
 .results__player--above {
   background: $above;
-  color: #173521;
+  color: #fff;
 }
 
 .results__player--good {
@@ -663,7 +663,7 @@ $best: #155a37;
 .results__trade-note {
   margin-top: 0.35rem;
   display: inline-flex;
-  color: #e8a477;
+  color: #83aaff;
   font-family: var(--font-mono), monospace;
   font-size: 0.63rem;
 }
@@ -696,8 +696,8 @@ $best: #155a37;
 .results__unmatched-list span {
   padding: 0.4rem 0.6rem;
   border-radius: 999px;
-  background: rgba(225, 155, 135, 0.15);
-  color: #efb09e;
+  background: rgba(97, 144, 255, 0.14);
+  color: #b9ceff;
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
 }

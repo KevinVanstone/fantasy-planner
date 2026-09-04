@@ -29,7 +29,7 @@
   width: 12rem;
   height: 12rem;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(217, 93, 57, 0.22) 0%, rgba(217, 93, 57, 0) 70%);
+  background: radial-gradient(circle, rgba(97, 144, 255, 0.2) 0%, rgba(97, 144, 255, 0) 70%);
   pointer-events: none;
 }
 
@@ -78,7 +78,7 @@
 .planner__round-card {
   border: 1px solid var(--color-line);
   border-radius: 1.35rem;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .planner__status-card {
@@ -234,7 +234,7 @@
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.07);
   font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
 }
@@ -262,7 +262,7 @@
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--color-line);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .planner__pick-list-item,
@@ -301,7 +301,7 @@
   flex-shrink: 0;
   padding: 0.3rem 0.55rem;
   border-radius: 999px;
-  background: rgba(217, 93, 57, 0.12);
+  background: rgba(97, 144, 255, 0.14);
   color: var(--color-accent);
   font-family: var(--font-mono), monospace;
   font-size: 0.76rem;

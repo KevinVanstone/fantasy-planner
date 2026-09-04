@@ -1,11 +1,11 @@
-$color-ink: #15212f;
-$color-muted: #5f7184;
-$color-paper: #f5f0e8;
-$color-panel: rgba(255, 252, 247, 0.78);
-$color-line: rgba(21, 33, 47, 0.12);
-$color-accent: #d95d39;
-$color-accent-soft: #ffd1ae;
-$color-shadow: rgba(30, 40, 54, 0.12);
+$color-ink: #edf4ff;
+$color-muted: #9bacc0;
+$color-paper: #0b111a;
+$color-panel: rgba(20, 31, 45, 0.88);
+$color-line: rgba(210, 225, 242, 0.12);
+$color-accent: #78a2ff;
+$color-accent-soft: #b7ccff;
+$color-shadow: rgba(2, 8, 18, 0.34);
 
 :root {
   --color-ink: #{$color-ink};
@@ -28,9 +28,9 @@ body {
   min-height: 100vh;
   color: var(--color-ink);
   background:
-    radial-gradient(circle at top left, rgba(255, 209, 174, 0.9), transparent 28%),
-    radial-gradient(circle at right 20%, rgba(217, 93, 57, 0.16), transparent 30%),
-    linear-gradient(180deg, #fbf6ee 0%, #efe5d5 100%);
+    radial-gradient(circle at top left, rgba(65, 105, 175, 0.3), transparent 30%),
+    radial-gradient(circle at right 20%, rgba(40, 73, 126, 0.22), transparent 32%),
+    linear-gradient(180deg, #0d1622 0%, #080e16 100%);
   font-family: var(--font-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
